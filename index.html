@@ -1265,3 +1265,44 @@ document.getElementById("society-photos").innerHTML =
 
 </body>
 </html>
+
+<script>
+const featuredFiles = {
+    "lunar-1.jpg": "lunar-03.jpg",
+    "lunar-2.jpg": "lunar-06.jpg",
+    "lunar-3.jpg": "lunar-16.jpg",
+    "lunar-4.jpg": "lunar-17.jpg",
+    "retrofit-1.jpg": "retrofit-02.jpg",
+    "retrofit-2.jpg": "retrofit-07.jpg",
+    "retrofit-3.jpg": "retrofit-09.jpg",
+    "retrofit-4.jpg": "retrofit-18.jpg",
+    "smart-home-1.jpg": "smart-03.jpg",
+    "smart-home-2.jpg": "smart-05.jpg",
+    "smart-home-3.jpg": "smart-08.jpg",
+    "smart-home-4.jpg": "smart-14.jpg",
+    "lunaris-x.pdf": "lunar.pdf",
+    "edinburgh-retrofit.pdf": "retrofit.pdf",
+    "3dcp-smart-home.pdf": "smart.pdf"
+};
+
+document.querySelectorAll("#featured-projects img").forEach(img => {
+    const name = img.getAttribute("src").split("/").pop();
+    if (featuredFiles[name]) {
+        img.onload = function() {
+            img.style.display = "block";
+            if (img.nextElementSibling) {
+                img.nextElementSibling.style.display = "none";
+            }
+        };
+        img.src = "./" + featuredFiles[name];
+    }
+});
+
+document.querySelectorAll("#featured-projects a[href]").forEach(link => {
+    const name = link.getAttribute("href").split("/").pop();
+    if (featuredFiles[name]) {
+        link.href = "./" + featuredFiles[name];
+    }
+});
+</script>
+
