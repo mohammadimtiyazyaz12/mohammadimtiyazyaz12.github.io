@@ -1306,3 +1306,50 @@ document.querySelectorAll("#featured-projects a[href]").forEach(link => {
 });
 </script>
 
+<script>
+(() => {
+    const research = document.getElementById("research-projects");
+    if (!research) return;
+
+    research.querySelectorAll(".media").forEach(el => el.remove());
+
+    const photos = [
+        ["mix-preparation.jpg", "Concrete Mix Preparation"],
+        ["specimen-casting.jpg", "Concrete Specimen Casting"],
+        ["specimen-curing.jpg", "Concrete Specimen Curing"],
+        ["flexural-test.jpg", "Flexural Strength Testing"]
+    ];
+
+    const gallery = document.createElement("div");
+
+    gallery.innerHTML = `
+        <h3 class="subheading">Experimental Laboratory Gallery</h3>
+        <div class="grid">
+            ${photos.map(([file, title]) => `
+                <article class="card">
+                    <div class="media">
+                        <img src="${file}"
+                             alt="${title}"
+                             onclick="openImage(this.src)"
+                             onerror="if(!this.dataset.retry){
+                                this.dataset.retry='1';
+                                this.src='research/${file}';
+                             }else{
+                                this.onerror=null;
+                                this.src='assets/research/${file}';
+                             }">
+                    </div>
+                    <div class="card-content">
+                        <h3>${title}</h3>
+                        <p>Undergraduate concrete research — SIMATS</p>
+                    </div>
+                </article>
+            `).join("")}
+        </div>
+    `;
+
+    research.after(gallery);
+})();
+</script>
+
+
