@@ -5347,6 +5347,50 @@ document.querySelectorAll("#career-pathways .career-download")
 });
 </script>
 
+<script>
+(() => {
+    const heading = [...document.querySelectorAll("h2, h3, h4")]
+        .find(el => /2022.*SIMAM|SIMAM.*2022/i.test(el.textContent));
+
+    if (!heading || document.getElementById("simam-photo")) return;
+
+    const card = heading.closest("article, .card") || heading.parentElement;
+
+    const photo = document.createElement("figure");
+
+    photo.id = "simam-photo";
+    photo.style.cssText = `
+        margin: 25px 0 10px;
+        font-family: "Times New Roman", serif;
+    `;
+
+    photo.innerHTML = `
+        <a href="./simam-2022.jpg" target="_blank" rel="noopener">
+            <img src="./simam-2022.jpg"
+                 alt="SIMAM 2022 Team Dheeras trophy celebration"
+                 loading="lazy"
+                 style="width:100%;height:auto;display:block;
+                 border-radius:8px;border:1px solid #dcd4c6;">
+        </a>
+
+        <figcaption style="padding:15px 0;color:#71553b;">
+            <strong style="font-size:23px;">
+                SIMAM 2022 — Victory Celebration
+            </strong>
+
+            <p style="font-size:17px;line-height:1.7;margin-top:8px;">
+                Cultural Team Captain — Team Dheeras.
+                Coordinated approximately 3,000 students
+                and led the team to a first-place achievement.
+            </p>
+        </figcaption>
+    `;
+
+    card.appendChild(photo);
+})();
+</script>
+
+
 
 
 
