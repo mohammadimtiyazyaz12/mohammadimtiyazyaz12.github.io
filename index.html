@@ -1521,6 +1521,2183 @@ document.querySelectorAll("#featured-projects a[href]").forEach(link => {
 })();
 </script>
 
+<script>
+(() => {
+
+/* =====================================================
+   PREMIUM ACADEMIC PORTFOLIO
+   Based on original academic records and coursework
+   No individual marks or grades displayed
+   ===================================================== */
+
+const style = document.createElement("style");
+
+style.textContent = `
+
+.ap-intro {
+    padding: 35px;
+    border: 1px solid #dddddd;
+    border-radius: 10px;
+    background: #ffffff;
+    margin: 25px 0;
+}
+
+.ap-intro h3 {
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.25;
+    letter-spacing: -1px;
+    margin: 14px 0;
+}
+
+.ap-intro p {
+    color: #555555;
+    margin: 10px 0;
+}
+
+.ap-label {
+    color: #666666;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.ap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 25px 0;
+}
+
+.ap-card {
+    border: 1px solid #dddddd;
+    border-radius: 9px;
+    padding: 30px;
+    background: #ffffff;
+}
+
+.ap-card h3 {
+    font-size: 23px;
+    line-height: 1.35;
+    letter-spacing: -0.5px;
+    margin-bottom: 14px;
+}
+
+.ap-card h4 {
+    font-size: 15px;
+    margin: 22px 0 8px;
+}
+
+.ap-card p,
+.ap-card li,
+.ap-intro li {
+    font-size: 14px;
+    line-height: 1.85;
+    color: #555555;
+}
+
+.ap-card p {
+    margin-bottom: 12px;
+}
+
+.ap-card ul,
+.ap-intro ul,
+.ap-intro ol {
+    padding-left: 22px;
+}
+
+.ap-card li {
+    margin: 7px 0;
+}
+
+.ap-feature {
+    grid-column: 1 / -1;
+    padding: 38px;
+}
+
+.ap-feature h3 {
+    font-size: clamp(24px, 3vw, 32px);
+}
+
+.ap-title {
+    font-size: 28px;
+    letter-spacing: -0.8px;
+    margin: 45px 0 20px;
+}
+
+.ap-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 24px 0;
+}
+
+.ap-metric {
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    background: #ffffff;
+    padding: 20px;
+}
+
+.ap-metric strong {
+    display: block;
+    font-size: 30px;
+    line-height: 1.3;
+}
+
+.ap-metric small {
+    font-size: 12px;
+    color: #626262;
+}
+
+.ap-summary {
+    border-left: 3px solid #171717;
+    padding: 18px 22px;
+    margin-top: 25px;
+    background: #ffffff;
+}
+
+.ap-tags {
+    margin-top: 20px;
+}
+
+.ap-details {
+    border: 1px solid #dddddd;
+    border-radius: 7px;
+    padding: 20px;
+    margin: 14px 0;
+}
+
+.ap-details summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.ap-details p {
+    padding-top: 15px;
+    font-size: 14px;
+    color: #555555;
+}
+
+.ap-process {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 22px 0;
+}
+
+.ap-step {
+    padding: 20px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+}
+
+.ap-step strong {
+    display: block;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.ap-step span {
+    font-size: 13px;
+    color: #555555;
+}
+
+@media (max-width: 750px) {
+
+    .ap-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ap-metrics,
+    .ap-process {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .ap-card,
+    .ap-intro,
+    .ap-feature {
+        padding: 22px;
+    }
+}
+
+`;
+
+document.head.appendChild(style);
+
+
+/* =====================================================
+   MSc COURSEWORK
+   ===================================================== */
+
+const education = document.getElementById("education");
+
+if (education) {
+
+education.innerHTML = `
+
+<div class="eyebrow">
+    02 / Education & Academic Excellence
+</div>
+
+<h2 class="section-heading">
+    Academic Portfolio
+</h2>
+
+<p class="section-description">
+    Academic investigations spanning sustainable
+    procurement, commercial construction management,
+    digital engineering, infrastructure planning,
+    experimental materials research and integrated
+    project delivery.
+</p>
+
+<div class="ap-intro">
+
+    <div class="ap-label">
+        Postgraduate Education / United Kingdom
+    </div>
+
+    <h3>MSc Construction Management</h3>
+
+    <strong>University of Salford</strong>
+
+    <p>
+        School of Science, Engineering and Environment
+    </p>
+
+    <p>January 2024 – June 2025</p>
+
+    <div class="ap-metrics">
+
+        <div class="ap-metric">
+            <strong>180</strong>
+            <small>Postgraduate credits</small>
+        </div>
+
+        <div class="ap-metric">
+            <strong>8</strong>
+            <small>Taught modules</small>
+        </div>
+
+        <div class="ap-metric">
+            <strong>60</strong>
+            <small>Dissertation credits</small>
+        </div>
+
+    </div>
+
+    <p>
+        Postgraduate education integrating the commercial,
+        organisational, technological and operational
+        dimensions of construction management, supported
+        by applied academic case studies and independent
+        dissertation research.
+    </p>
+
+    <a href="#research" class="button-outline">
+        Explore Postgraduate Research
+    </a>
+
+</div>
+
+
+<h3 class="ap-title">
+    Selected Postgraduate Academic Case Studies
+</h3>
+
+<div class="ap-grid">
+
+
+<!-- PROCUREMENT -->
+
+<article class="ap-card ap-feature">
+
+    <div class="ap-label">
+        Featured Academic Case Study / Procurement
+    </div>
+
+    <h3>
+        Sustainable Procurement Strategy for a
+        £8 Million Local-Authority Green Headquarters
+    </h3>
+
+    <p>
+        An applied strategic procurement report examining
+        how collaborative procurement mechanisms could
+        deliver a sustainable environmental services
+        headquarters for a local authority in the
+        North West of England.
+    </p>
+
+    <div class="ap-metrics">
+
+        <div class="ap-metric">
+            <strong>£8M</strong>
+            <small>Academic project budget</small>
+        </div>
+
+        <div class="ap-metric">
+            <strong>10,000 m²</strong>
+            <small>Proposed hardstanding area</small>
+        </div>
+
+        <div class="ap-metric">
+            <strong>100</strong>
+            <small>Operational vehicles</small>
+        </div>
+
+    </div>
+
+    <h4>Project Context</h4>
+
+    <p>
+        The proposed headquarters was intended to support
+        waste collection and street-cleaning services,
+        accommodating 100 vehicles and approximately
+        120 frontline staff. The development brief
+        incorporated environmental performance, social
+        value and a BREEAM Excellent target.
+    </p>
+
+    <h4>Strategic Procurement Investigation</h4>
+
+    <ul>
+
+        <li>
+            Critically examined traditional lowest-price
+            procurement and its potential implications
+            for quality, safety and long-term value.
+        </li>
+
+        <li>
+            Investigated two-stage procurement as a
+            mechanism for early contractor involvement
+            and collaborative design development.
+        </li>
+
+        <li>
+            Evaluated framework agreements in relation
+            to supplier prequalification, cost control,
+            quality assurance and market competitiveness.
+        </li>
+
+        <li>
+            Considered public-private collaboration,
+            environmental responsibilities and social
+            value within procurement decisions.
+        </li>
+
+        <li>
+            Evaluated the advantages and limitations
+            of framework-based supplier relationships.
+        </li>
+
+    </ul>
+
+    <h4>Strategic Recommendations</h4>
+
+    <ul>
+
+        <li>
+            Combine two-stage procurement with a suitable
+            framework agreement.
+        </li>
+
+        <li>
+            Establish supplier performance reviews and
+            sustainability-focused prequalification criteria.
+        </li>
+
+        <li>
+            Introduce quality-control checkpoints and
+            structured risk-management procedures.
+        </li>
+
+        <li>
+            Strengthen stakeholder communication and
+            internal project management capabilities.
+        </li>
+
+        <li>
+            Align procurement decisions with the proposed
+            environmental and social-value objectives.
+        </li>
+
+    </ul>
+
+    <div class="ap-summary">
+
+        <strong>Academic Outcome</strong>
+
+        <p>
+            Developed a strategic procurement recommendation
+            integrating commercial control, collaborative
+            delivery, environmental performance and
+            supply-chain governance within a hypothetical
+            public-sector construction development.
+        </p>
+
+    </div>
+
+    <div class="ap-tags">
+
+        <span class="tag">Strategic Procurement</span>
+        <span class="tag">Framework Agreements</span>
+        <span class="tag">Early Contractor Involvement</span>
+        <span class="tag">BREEAM</span>
+        <span class="tag">Social Value</span>
+        <span class="tag">Supply Chain Management</span>
+
+    </div>
+
+</article>
+
+
+<!-- CORPORATE CONSTRUCTION FINANCE -->
+
+<article class="ap-card">
+
+    <div class="ap-label">
+        Corporate Construction Finance
+    </div>
+
+    <h3>
+        Property Development Investment
+        and Contractor Financial Appraisal
+    </h3>
+
+    <p>
+        A two-part financial assessment investigating
+        property development feasibility and the
+        commercial suitability of a construction
+        organisation.
+    </p>
+
+    <h4>Investment Appraisal</h4>
+
+    <ul>
+
+        <li>
+            Compared factory development with an
+            office-block investment scenario.
+        </li>
+
+        <li>
+            Examined land acquisition, construction
+            expenditure, professional fees and finance costs.
+        </li>
+
+        <li>
+            Considered sale revenue, rental income,
+            investment returns and development duration.
+        </li>
+
+        <li>
+            Applied net present value and payback
+            concepts to compare investment alternatives.
+        </li>
+
+        <li>
+            Evaluated interest-rate exposure, inflation
+            and wider macroeconomic uncertainty.
+        </li>
+
+    </ul>
+
+    <h4>Contractor Financial Assessment</h4>
+
+    <p>
+        Reviewed the 2022 and 2023 financial statements
+        of ABC Construction within an academic case study.
+    </p>
+
+    <ul>
+
+        <li>Current and quick ratios.</li>
+        <li>Gross and net profitability.</li>
+        <li>Return on assets and return on equity.</li>
+        <li>Debt-to-equity and interest coverage.</li>
+        <li>Asset utilisation and receivables management.</li>
+
+    </ul>
+
+    <h4>Critical Evaluation</h4>
+
+    <p>
+        Identified declining liquidity, pressure on
+        profit margins and continuing debt exposure as
+        factors requiring consideration during contractor
+        selection and financial risk management.
+    </p>
+
+    <div class="ap-tags">
+
+        <span class="tag">Investment Appraisal</span>
+        <span class="tag">NPV</span>
+        <span class="tag">Financial Ratios</span>
+        <span class="tag">Cash Flow</span>
+        <span class="tag">Commercial Management</span>
+
+    </div>
+
+</article>
+
+
+<!-- HEALTH SAFETY ENVIRONMENT -->
+
+<article class="ap-card">
+
+    <div class="ap-label">
+        Construction Health and Safety and Environment
+    </div>
+
+    <h3>
+        National Highways:
+        Environmental Health and Safety Management
+    </h3>
+
+    <p>
+        A critical academic assessment of health and
+        safety risk management within UK infrastructure
+        construction, using National Highways as the
+        selected case organisation.
+    </p>
+
+    <h4>Regulatory and Management Framework</h4>
+
+    <ul>
+
+        <li>
+            Examined Construction Design and Management
+            Regulations and HSE management principles.
+        </li>
+
+        <li>
+            Investigated hazard identification,
+            risk assessment and proactive risk control.
+        </li>
+
+        <li>
+            Considered first aid, occupational health,
+            welfare provision and protective equipment.
+        </li>
+
+        <li>
+            Evaluated leadership-led safety culture
+            and workforce training.
+        </li>
+
+        <li>
+            Reviewed health surveillance and the
+            prevention of occupational exposure.
+        </li>
+
+    </ul>
+
+    <h4>Infrastructure Safety Challenges</h4>
+
+    <p>
+        Examined risks associated with live traffic,
+        excavation, confined spaces, work at height
+        and construction plant operations.
+    </p>
+
+    <h4>Proposed Improvements</h4>
+
+    <ul>
+
+        <li>Structured risk registers and monitoring.</li>
+        <li>Routine site inspections and audits.</li>
+        <li>Non-punitive near-miss reporting.</li>
+        <li>Digital hazard-reporting systems.</li>
+        <li>
+            Consideration of drones and wearable
+            technologies for proactive monitoring.
+        </li>
+
+    </ul>
+
+    <div class="ap-tags">
+
+        <span class="tag">CDM</span>
+        <span class="tag">HSE</span>
+        <span class="tag">Infrastructure Safety</span>
+        <span class="tag">Risk Prevention</span>
+        <span class="tag">Digital Monitoring</span>
+
+    </div>
+
+</article>
+
+
+<!-- INTEGRATED DESIGN AND DELIVERY SYSTEMS -->
+
+<article class="ap-card ap-feature">
+
+    <div class="ap-label">
+        Integrated Design and Delivery Systems
+    </div>
+
+    <h3>
+        Artificial Intelligence, BIM and
+        Occupant Health and Wellbeing
+    </h3>
+
+    <p>
+        An individual comparative academic assessment
+        investigating the competencies required to use
+        Building Information Modelling to support
+        healthier built environments.
+    </p>
+
+    <p>
+        The assessment critically compared responses
+        generated by ChatGPT and Gemini, evaluating
+        their treatment of people, processes and
+        technology against integrated design and
+        delivery principles.
+    </p>
+
+    <div class="ap-grid">
+
+        <div class="ap-card">
+
+            <h3>People</h3>
+
+            <ul>
+
+                <li>Multidisciplinary collaboration.</li>
+                <li>Stakeholder communication.</li>
+                <li>Change management and adaptability.</li>
+                <li>Occupant-centred design.</li>
+                <li>Leadership and workforce development.</li>
+
+            </ul>
+
+        </div>
+
+        <div class="ap-card">
+
+            <h3>Processes</h3>
+
+            <ul>
+
+                <li>Integrated Project Delivery.</li>
+                <li>Lean construction principles.</li>
+                <li>Lifecycle information management.</li>
+                <li>Workflow optimisation.</li>
+                <li>Health-oriented risk assessment.</li>
+
+            </ul>
+
+        </div>
+
+        <div class="ap-card">
+
+            <h3>Technology</h3>
+
+            <ul>
+
+                <li>BIM interoperability.</li>
+                <li>Digital twin concepts.</li>
+                <li>Artificial intelligence.</li>
+                <li>Internet of Things.</li>
+                <li>Predictive modelling concepts.</li>
+
+            </ul>
+
+        </div>
+
+        <div class="ap-card">
+
+            <h3>Occupant Wellbeing</h3>
+
+            <ul>
+
+                <li>Indoor environmental quality.</li>
+                <li>Thermal comfort.</li>
+                <li>Indoor air quality.</li>
+                <li>Daylighting and spatial quality.</li>
+                <li>WELL and LEED framework considerations.</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <h4>Critical Comparative Analysis</h4>
+
+    <p>
+        The assessment identified differences between
+        practical technology-focused recommendations
+        and broader organisational and integrated
+        delivery perspectives. It considered the
+        limitations of each generated response and
+        synthesised complementary recommendations
+        through the IDDS framework.
+    </p>
+
+    <h4>Research and Academic Recommendations</h4>
+
+    <ul>
+
+        <li>
+            Integrate collaborative digital platforms
+            and structured stakeholder training.
+        </li>
+
+        <li>
+            Apply lean principles and lifecycle data
+            management to improve project integration.
+        </li>
+
+        <li>
+            Explore digital twins and emerging
+            technologies for occupant-focused performance.
+        </li>
+
+        <li>
+            Maintain open information exchange standards
+            and interoperability across project systems.
+        </li>
+
+    </ul>
+
+    <div class="ap-tags">
+
+        <span class="tag">BIM</span>
+        <span class="tag">Artificial Intelligence</span>
+        <span class="tag">Digital Twins</span>
+        <span class="tag">Occupant Wellbeing</span>
+        <span class="tag">Integrated Project Delivery</span>
+        <span class="tag">Critical Evaluation</span>
+
+    </div>
+
+</article>
+
+
+<!-- GREEN PARK HOUSING -->
+
+<article class="ap-card ap-feature">
+
+    <div class="ap-label">
+        Applied Academic Project / Group Coursework
+    </div>
+
+    <h3>
+        Green Park Housing Estate, London:
+        Construction Management and Off-Site Delivery
+    </h3>
+
+    <p>
+        An academic development study examining
+        construction planning, site constraints,
+        modern methods of construction, sustainability
+        and the management of residential project delivery.
+    </p>
+
+    <h4>Construction Programme</h4>
+
+    <div class="ap-process">
+
+        <div class="ap-step">
+            <strong>01</strong>
+            <span>Pre-construction and mobilisation</span>
+        </div>
+
+        <div class="ap-step">
+            <strong>02</strong>
+            <span>Foundations and infrastructure</span>
+        </div>
+
+        <div class="ap-step">
+            <strong>03</strong>
+            <span>Superstructure construction</span>
+        </div>
+
+        <div class="ap-step">
+            <strong>04</strong>
+            <span>Interior finishes and building services</span>
+        </div>
+
+        <div class="ap-step">
+            <strong>05</strong>
+            <span>External finishes and landscaping</span>
+        </div>
+
+        <div class="ap-step">
+            <strong>06</strong>
+            <span>Inspection, completion and handover</span>
+        </div>
+
+    </div>
+
+    <h4>Site Management and Logistics</h4>
+
+    <ul>
+
+        <li>
+            Construction programme and activity sequencing.
+        </li>
+
+        <li>
+            Operative and visitor parking arrangements.
+        </li>
+
+        <li>
+            Loading, unloading and material-storage planning.
+        </li>
+
+        <li>
+            Temporary traffic management and site security.
+        </li>
+
+        <li>
+            Dust mitigation, waste management and recycling.
+        </li>
+
+        <li>
+            Neighbourhood impact and community considerations.
+        </li>
+
+    </ul>
+
+    <h4>Modern Methods of Construction</h4>
+
+    <p>
+        Examined off-site manufacturing, transportation
+        of prefabricated components, supply-chain
+        coordination and integration between factory
+        production and on-site assembly.
+    </p>
+
+    <h4>Circular Economy</h4>
+
+    <p>
+        Considered resource efficiency, waste reduction,
+        material reuse and future disassembly as
+        elements of sustainable construction delivery.
+    </p>
+
+    <div class="ap-tags">
+
+        <span class="tag">MMC</span>
+        <span class="tag">Off-Site Construction</span>
+        <span class="tag">Circular Economy</span>
+        <span class="tag">Site Logistics</span>
+        <span class="tag">Construction Planning</span>
+
+    </div>
+
+</article>
+
+
+<!-- OTHER VERIFIED MSc MODULES -->
+
+<article class="ap-card">
+
+    <div class="ap-label">
+        Project Management Practice
+    </div>
+
+    <h3>Construction Project Delivery</h3>
+
+    <p>
+        Academic learning concerning project objectives,
+        stakeholder responsibilities, organisational
+        coordination and the management of construction
+        delivery within defined project constraints.
+    </p>
+
+    <div class="ap-tags">
+
+        <span class="tag">Project Delivery</span>
+        <span class="tag">Stakeholders</span>
+        <span class="tag">Management Practice</span>
+
+    </div>
+
+</article>
+
+
+<article class="ap-card">
+
+    <div class="ap-label">
+        Construction Scheduling and Control
+    </div>
+
+    <h3>Construction Programme Management</h3>
+
+    <p>
+        Studied construction scheduling, activity
+        dependencies, programme logic, sequencing and
+        the relationship between planning and project
+        performance.
+    </p>
+
+    <div class="ap-tags">
+
+        <span class="tag">Scheduling</span>
+        <span class="tag">Programme Control</span>
+        <span class="tag">Activity Dependencies</span>
+
+    </div>
+
+</article>
+
+
+<article class="ap-card">
+
+    <div class="ap-label">
+        Value and Risk Management
+    </div>
+
+    <h3>
+        High-Speed Railway Infrastructure
+        Risk Assessment
+    </h3>
+
+    <p>
+        Academic case-study assessment examining
+        risks associated with railway and tunnel
+        infrastructure development.
+    </p>
+
+    <ul>
+
+        <li>Hazard identification and risk checklists.</li>
+        <li>Likelihood and impact assessment.</li>
+        <li>Risk matrix development.</li>
+        <li>Technical and environmental uncertainty.</li>
+        <li>Risk-reduction recommendations.</li>
+
+    </ul>
+
+    <div class="ap-tags">
+
+        <span class="tag">Risk Matrix</span>
+        <span class="tag">Infrastructure</span>
+        <span class="tag">Value Management</span>
+
+    </div>
+
+</article>
+
+
+<article class="ap-card">
+
+    <div class="ap-label">
+        Project and Production Management
+    </div>
+
+    <h3>Construction Production Systems</h3>
+
+    <p>
+        Academic understanding of construction production,
+        resource coordination, operational planning and
+        the relationship between production processes
+        and project delivery.
+    </p>
+
+    <div class="ap-tags">
+
+        <span class="tag">Production Management</span>
+        <span class="tag">Resource Coordination</span>
+        <span class="tag">Operations</span>
+
+    </div>
+
+</article>
+
+</div>
+
+
+<!-- =================================================
+     UNDERGRADUATE EDUCATION
+     ================================================= -->
+
+<div class="ap-intro" style="margin-top:60px">
+
+    <div class="ap-label">
+        Undergraduate Education / India
+    </div>
+
+    <h3>Bachelor of Engineering in Civil Engineering</h3>
+
+    <strong>Saveetha School of Engineering</strong>
+
+    <p>
+        Saveetha Institute of Medical and Technical
+        Sciences (SIMATS), Chennai, India
+    </p>
+
+    <p>2018 – 2022</p>
+
+    <p>
+        Undergraduate engineering education encompassing
+        structural systems, construction materials,
+        environmental engineering, infrastructure,
+        surveying, engineering geology and applied
+        experimental research.
+    </p>
+
+    <a href="#undergraduate-research"
+       class="button-outline">
+        Explore Experimental Research
+    </a>
+
+</div>
+
+
+<h3 class="ap-title">
+    Undergraduate Academic Projects and Technical Strengths
+</h3>
+
+<div class="ap-grid">
+
+
+<article class="ap-card ap-feature">
+
+    <div class="ap-label">
+        Project-Based Engineering Education
+    </div>
+
+    <h3>
+        Capstone Project, Core Project and Mini Project
+    </h3>
+
+    <p>
+        Completed assessed undergraduate engineering
+        projects as part of the civil engineering
+        programme, providing experience in
+        project-oriented academic learning and
+        technical investigation.
+    </p>
+
+    <p>
+        My documented experimental research portfolio
+        includes comparative investigations of
+        conventional and fibre-reinforced
+        self-compacting concrete under the guidance
+        of Dr. T. S. Lakshmi.
+    </p>
+
+    <div class="ap-tags">
+
+        <span class="tag">Capstone Project</span>
+        <span class="tag">Core Project</span>
+        <span class="tag">Mini Project</span>
+        <span class="tag">Experimental Research</span>
+
+    </div>
+
+</article>
+
+
+<article class="ap-card">
+
+    <div class="ap-label">
+        Structural Engineering
+    </div>
+
+    <h3>
+        Design of Concrete and Steel Structures
+    </h3>
+
+    <p>
+        Academic study of reinforced concrete and
+        structural steel design principles, including
+        the relationship between structural loading,
+        material behaviour and structural resistance.
+    </p>
+
+    <ul>
+
+        <li>Reinforced concrete structural systems.</li>
+        <li>Structural steel member behaviour.</li>
+        <li>Load transfer and structural stability.</li>
+        <li>Structural drawing and detailing principles.</li>
+        <li>Construction interpretation of structural information.</li>
+
+    </ul>
+
+    <h4>Engineering Application</h4>
+
+    <p>
+        Theoretical foundations relevant to interpreting
+        reinforcement details, beam and column layouts
+        and structural construction documentation.
+    </p>
+
+</article>
+
+
+<article class="ap-card">
+
+    <div class="ap-label">
+        Surveying
+    </div>
+
+    <h3>
+        Engineering Surveying and Field Measurements
+    </h3>
+
+    <p>
+        Studied surveying principles and developed
+        familiarity with dumpy levels, theodolites
+        and other surveying equipment used in
+        civil engineering.
+    </p>
+
+    <ul>
+
+        <li>Levelling and elevation measurement.</li>
+        <li>Angular measurement principles.</li>
+        <li>Field measurement and survey recording.</li>
+        <li>Construction layout and dimensional control.</li>
+
+    </ul>
+
+    <h4>Engineering Application</h4>
+
+    <p>
+        Foundational surveying knowledge relevant to
+        site levels, layout verification and construction
+        measurements.
+    </p>
+
+</article>
+
+
+<article class="ap-card">
+
+    <div class="ap-label">
+        Engineering Geology
+    </div>
+
+    <h3>
+        Geological Materials and Ground Conditions
+    </h3>
+
+    <p>
+        Studied different types of rocks, stones and
+        soil, with emphasis on their engineering
+        characteristics and relevance to construction.
+    </p>
+
+    <ul>
+
+        <li>Rock and geological material identification.</li>
+        <li>Fundamental soil characteristics.</li>
+        <li>Ground conditions and construction suitability.</li>
+        <li>Engineering relevance of geological materials.</li>
+
+    </ul>
+
+</article>
+
+
+<article class="ap-card">
+
+    <div class="ap-label">
+        Construction Economics
+    </div>
+
+    <h3>
+        Estimation, Costing and Valuation Engineering
+    </h3>
+
+    <p>
+        Developed academic understanding of construction
+        quantity assessment, estimation principles,
+        cost evaluation and valuation concepts.
+    </p>
+
+    <ul>
+
+        <li>Construction quantity measurement.</li>
+        <li>Material and labour cost considerations.</li>
+        <li>Estimation and cost planning principles.</li>
+        <li>Engineering valuation fundamentals.</li>
+
+    </ul>
+
+</article>
+
+
+<article class="ap-card">
+
+    <div class="ap-label">
+        Sustainable Infrastructure
+    </div>
+
+    <h3>
+        Maintenance, Repair and Rehabilitation
+        of Structures
+    </h3>
+
+    <p>
+        Academic study of existing structural systems,
+        deterioration, repair principles and
+        rehabilitation strategies.
+    </p>
+
+    <ul>
+
+        <li>Structural deterioration and serviceability.</li>
+        <li>Maintenance planning principles.</li>
+        <li>Repair and rehabilitation approaches.</li>
+        <li>Service-life and material-performance considerations.</li>
+
+    </ul>
+
+</article>
+
+
+<article class="ap-card">
+
+    <div class="ap-label">
+        Transportation Engineering
+    </div>
+
+    <h3>
+        Transportation and Civil Infrastructure
+    </h3>
+
+    <p>
+        Studied fundamental transportation engineering
+        principles and the role of transport infrastructure
+        in urban connectivity, mobility and
+        civil infrastructure development.
+    </p>
+
+</article>
+
+
+<article class="ap-card">
+
+    <div class="ap-label">
+        Environmental and Water Engineering
+    </div>
+
+    <h3>
+        Water Resources and Environmental Management
+    </h3>
+
+    <p>
+        Academic learning across water resources
+        engineering, watershed conservation,
+        municipal solid waste management,
+        wastewater engineering and environmental science.
+    </p>
+
+    <ul>
+
+        <li>Water resource planning principles.</li>
+        <li>Watershed conservation and management.</li>
+        <li>Municipal waste-management concepts.</li>
+        <li>Environmental infrastructure considerations.</li>
+
+    </ul>
+
+</article>
+
+
+<article class="ap-card">
+
+    <div class="ap-label">
+        Construction Engineering Materials
+    </div>
+
+    <h3>
+        Materials Science and Concrete Research
+    </h3>
+
+    <p>
+        Studied the engineering characteristics of
+        construction materials, supported by concrete
+        laboratory learning and experimental research
+        on fibre-reinforced self-compacting concrete.
+    </p>
+
+    <ul>
+
+        <li>Cement and aggregate characteristics.</li>
+        <li>Concrete mix preparation principles.</li>
+        <li>Material behaviour under mechanical loading.</li>
+        <li>Specimen preparation and curing.</li>
+        <li>Comparative flexural strength assessment.</li>
+
+    </ul>
+
+</article>
+
+
+<article class="ap-card">
+
+    <div class="ap-label">
+        Analytical and Research Foundations
+    </div>
+
+    <h3>
+        Research Methodology, Statistics
+        and Computational Foundations
+    </h3>
+
+    <p>
+        Academic foundations in research methodology,
+        statistics and Fourier analysis, C programming,
+        engineering mathematics and interpretation
+        of experimental information.
+    </p>
+
+    <p>
+        These studies supported the development of
+        analytical thinking and research-oriented
+        engineering problem-solving.
+    </p>
+
+</article>
+
+
+<article class="ap-card">
+
+    <div class="ap-label">
+        Professional and Technical Communication
+    </div>
+
+    <h3>
+        Engineering Communication and Industrial Exposure
+    </h3>
+
+    <p>
+        Completed Advanced English Communication Lab,
+        English for Engineers, professional ethics,
+        industrial internship and project-based
+        academic activities.
+    </p>
+
+    <p>
+        Developed foundations in technical
+        communication, academic presentation and
+        professional engineering responsibilities.
+    </p>
+
+</article>
+
+</div>
+
+
+<h3 class="ap-title">
+    Additional Undergraduate Academic Coverage
+</h3>
+
+<p class="section-description">
+    Selected additional subjects recorded in the
+    undergraduate academic programme.
+</p>
+
+<details class="ap-details">
+
+    <summary>Structural and Geotechnical Engineering</summary>
+
+    <p>
+        Engineering Mechanics, Strength of Materials,
+        Structural Analysis I and II, Soil Mechanics
+        and Foundation Engineering, Ground Improvement
+        Techniques, Structural Drawing and Detailing.
+    </p>
+
+</details>
+
+<details class="ap-details">
+
+    <summary>Construction Technology and Management</summary>
+
+    <p>
+        Concrete Technology, Concrete Lab,
+        Construction Engineering Materials,
+        Construction Planning and Equipment,
+        Computer Aided Building Drawing,
+        Total Quality Management.
+    </p>
+
+</details>
+
+<details class="ap-details">
+
+    <summary>Water and Environmental Infrastructure</summary>
+
+    <p>
+        Fluid Mechanics, Applied Hydraulic Engineering,
+        Water Supply Engineering, Wastewater Engineering,
+        Irrigation Engineering, Water Resources
+        Engineering, Watershed Conservation and
+        Management, Municipal Solid Waste Management,
+        Port and Harbour Engineering.
+    </p>
+
+</details>
+
+<details class="ap-details">
+
+    <summary>Engineering Science and Digital Fundamentals</summary>
+
+    <p>
+        Engineering Mathematics I and II,
+        Material Physics for Civil Engineering,
+        Chemistry for Civil Engineering,
+        Basic Electrical and Electronics Engineering,
+        C Programming, Statistics and Fourier Analysis,
+        Numerical Methods, Fundamentals of Remote
+        Sensing and GIS.
+    </p>
+
+</details>
+
+<details class="ap-details">
+
+    <summary>Fieldwork and Professional Development</summary>
+
+    <p>
+        Surveying, Survey Camp, Engineering Geology,
+        Industrial Internship, Research Methodology,
+        Professional Ethics, Law for Engineers,
+        Advanced English Communication Lab,
+        Capstone Project, Core Project and Mini Project.
+    </p>
+
+</details>
+
+`;
+
+}
+
+
+/* =====================================================
+   POSTGRADUATE DISSERTATION
+   Based on original April 2025 dissertation
+   ===================================================== */
+
+const research = document.getElementById("research");
+
+if (research) {
+
+const dissertation = research.querySelector("article");
+
+if (dissertation) {
+
+dissertation.className = "ap-intro";
+
+dissertation.innerHTML = `
+
+<div class="ap-label">
+    Postgraduate Dissertation / University of Salford
+</div>
+
+<h3>
+    Digital Transformation in Construction:
+    The Impact of Building Information Modelling
+    (BIM) on Project Management and Efficiency
+</h3>
+
+<p>
+    <strong>Supervisor:</strong> Prof. Emad Alfar
+</p>
+
+<p>
+    <strong>Submission:</strong> 22 April 2025
+</p>
+
+<div class="ap-metrics">
+
+    <div class="ap-metric">
+        <strong>63</strong>
+        <small>Dissertation pages</small>
+    </div>
+
+    <div class="ap-metric">
+        <strong>4</strong>
+        <small>Principal research themes</small>
+    </div>
+
+    <div class="ap-metric">
+        <strong>2</strong>
+        <small>Underpinning theoretical perspectives</small>
+    </div>
+
+</div>
+
+<h3 class="ap-title">Research Background and Rationale</h3>
+
+<p>
+    Digital transformation is changing the way
+    construction organisations coordinate project
+    information, manage resources and deliver
+    engineering projects.
+</p>
+
+<p>
+    Building Information Modelling provides opportunities
+    to improve visualisation, multidisciplinary
+    collaboration and construction decision-making.
+    However, technological interoperability, financial
+    investment and organisational capabilities may
+    limit successful implementation.
+</p>
+
+<p>
+    This dissertation investigated these opportunities
+    and challenges through a qualitative examination
+    of existing construction research, with particular
+    consideration of UK construction organisations
+    and small and medium-sized enterprises.
+</p>
+
+
+<h3 class="ap-title">Research Aim and Objectives</h3>
+
+<ul>
+
+    <li>
+        Examine the role of BIM in construction
+        project management and efficiency.
+    </li>
+
+    <li>
+        Critically evaluate positive and negative
+        impacts associated with BIM implementation.
+    </li>
+
+    <li>
+        Investigate organisational, financial
+        and technical barriers to adoption.
+    </li>
+
+    <li>
+        Identify strategies for effective digital
+        transformation within construction organisations.
+    </li>
+
+</ul>
+
+
+<h3 class="ap-title">
+    Theoretical Research Framework
+</h3>
+
+<div class="ap-grid">
+
+    <article class="ap-card">
+
+        <h3>Technology Acceptance Model</h3>
+
+        <p>
+            Examined perceived usefulness and
+            technology acceptance as theoretical
+            perspectives for understanding
+            organisational adoption of BIM.
+        </p>
+
+        <p>
+            Considered how the perceived value of
+            digital construction technologies may
+            influence professional and organisational
+            willingness to adopt new working practices.
+        </p>
+
+    </article>
+
+    <article class="ap-card">
+
+        <h3>Diffusion of Innovations Theory</h3>
+
+        <p>
+            Considered how technological innovations
+            spread across organisations and professional
+            communities.
+        </p>
+
+        <p>
+            Explored organisational adoption,
+            implementation barriers and the wider
+            diffusion of digital technologies within
+            the construction sector.
+        </p>
+
+    </article>
+
+</div>
+
+
+<h3 class="ap-title">Research Methodology</h3>
+
+<div class="ap-grid">
+
+    <div class="ap-card">
+
+        <div class="ap-label">Research Philosophy</div>
+
+        <h3>Interpretivism</h3>
+
+        <p>
+            Interpreted existing qualitative evidence
+            to examine construction-sector experiences,
+            organisational practices and technology
+            adoption challenges.
+        </p>
+
+    </div>
+
+    <div class="ap-card">
+
+        <div class="ap-label">Research Approach</div>
+
+        <h3>Inductive Reasoning</h3>
+
+        <p>
+            Developed analytical themes through
+            interpretation of research evidence
+            rather than testing a predefined
+            statistical hypothesis.
+        </p>
+
+    </div>
+
+    <div class="ap-card">
+
+        <div class="ap-label">Research Design</div>
+
+        <h3>Exploratory Secondary Research</h3>
+
+        <p>
+            Used published journals, articles and
+            other secondary information sources.
+            The dissertation described its strategy
+            as ethnographic, within a secondary
+            qualitative research framework.
+        </p>
+
+    </div>
+
+    <div class="ap-card">
+
+        <div class="ap-label">Analytical Method</div>
+
+        <h3>Thematic Analysis</h3>
+
+        <p>
+            Organised qualitative evidence through
+            coding, theme development, interpretation
+            and comparison with relevant literature
+            and theoretical perspectives.
+        </p>
+
+    </div>
+
+</div>
+
+
+<h3 class="ap-title">
+    Principal Research Findings
+</h3>
+
+<div class="ap-grid">
+
+    <div class="ap-card">
+
+        <div class="ap-label">Theme 01</div>
+
+        <h3>Collaboration and Project Efficiency</h3>
+
+        <p>
+            The literature-based findings identified
+            information sharing, stakeholder collaboration
+            and three-dimensional visualisation as
+            important mechanisms through which BIM
+            may support construction efficiency.
+        </p>
+
+        <p>
+            Improved visual understanding can assist
+            project teams in identifying design
+            inconsistencies and coordination problems
+            before construction.
+        </p>
+
+    </div>
+
+    <div class="ap-card">
+
+        <div class="ap-label">Theme 02</div>
+
+        <h3>Benefits and Technological Limitations</h3>
+
+        <p>
+            Examined potential time, cost, documentation
+            and coordination benefits associated
+            with BIM.
+        </p>
+
+        <p>
+            Also identified interoperability problems,
+            inconsistent information sources and
+            overreliance on software predictions
+            as factors that may undermine project
+            decision-making.
+        </p>
+
+    </div>
+
+    <div class="ap-card">
+
+        <div class="ap-label">Theme 03</div>
+
+        <h3>Adoption Barriers in Construction SMEs</h3>
+
+        <p>
+            Financial investment requirements and
+            insufficient workforce training emerged
+            as significant barriers to BIM adoption
+            within the literature reviewed.
+        </p>
+
+        <p>
+            Particular attention was given to smaller
+            construction organisations that may face
+            resource and technical capability constraints.
+        </p>
+
+    </div>
+
+    <div class="ap-card">
+
+        <div class="ap-label">Theme 04</div>
+
+        <h3>Implementation and Organisational Support</h3>
+
+        <p>
+            Examined the potential contribution of
+            financial support, training, higher-education
+            provision and knowledge-sharing initiatives
+            towards more effective BIM implementation.
+        </p>
+
+    </div>
+
+</div>
+
+
+<h3 class="ap-title">
+    Strategic Implementation Framework
+</h3>
+
+<p>
+    The dissertation developed a SMART-based
+    recommendation framework addressing financial
+    and skills barriers associated with BIM adoption.
+</p>
+
+<div class="ap-grid">
+
+    <div class="ap-card">
+
+        <h3>Financial Support</h3>
+
+        <p>
+            Consider targeted subsidies or funding
+            mechanisms to support smaller construction
+            organisations in digital technology investment.
+        </p>
+
+    </div>
+
+    <div class="ap-card">
+
+        <h3>Education and Skills</h3>
+
+        <p>
+            Strengthen BIM education within construction
+            degree programmes and improve structured
+            professional training opportunities.
+        </p>
+
+    </div>
+
+    <div class="ap-card">
+
+        <h3>Industry Collaboration</h3>
+
+        <p>
+            Encourage cooperation between government,
+            academic institutions and construction
+            organisations to address implementation
+            and workforce capability challenges.
+        </p>
+
+    </div>
+
+    <div class="ap-card">
+
+        <h3>Performance Evaluation</h3>
+
+        <p>
+            Establish measurable adoption objectives
+            and implementation milestones to evaluate
+            progress against proposed digital
+            transformation strategies.
+        </p>
+
+    </div>
+
+</div>
+
+
+<h3 class="ap-title">
+    Research Limitations and Future Directions
+</h3>
+
+<p>
+    The study relied on secondary evidence rather
+    than primary interviews or direct observations
+    of construction professionals.
+</p>
+
+<p>
+    Future investigation could incorporate primary
+    qualitative evidence from industry participants,
+    organisation-specific implementation studies
+    and deeper examination of the technical dimensions
+    of BIM deployment.
+</p>
+
+<div class="ap-summary">
+
+    <strong>Research Contribution</strong>
+
+    <p>
+        A qualitative synthesis of digital construction
+        research connecting project-management
+        efficiency, organisational technology adoption,
+        interoperability, workforce development and
+        practical implementation strategies.
+    </p>
+
+</div>
+
+<div class="ap-tags">
+
+    <span class="tag">BIM</span>
+    <span class="tag">Digital Transformation</span>
+    <span class="tag">Technology Acceptance Model</span>
+    <span class="tag">Diffusion of Innovations</span>
+    <span class="tag">Thematic Analysis</span>
+    <span class="tag">Qualitative Research</span>
+    <span class="tag">SMART Framework</span>
+    <span class="tag">Construction SMEs</span>
+
+</div>
+
+`;
+
+}
+
+}
+
+
+/* =====================================================
+   UNDERGRADUATE EXPERIMENTAL RESEARCH
+   Based on four original academic manuscripts
+   ===================================================== */
+
+const ugGallery =
+    document.getElementById("research-projects") ||
+    document.getElementById("research-studies");
+
+if (ugGallery) {
+
+const previous =
+    document.getElementById("undergraduate-research");
+
+if (previous) previous.remove();
+
+const ug = document.createElement("div");
+
+ug.id = "undergraduate-research";
+ug.className = "ap-intro";
+
+ug.innerHTML = `
+
+<div class="ap-label">
+    Undergraduate Experimental Research
+</div>
+
+<h3>
+    Comparative Mechanical Investigations of
+    Fibre-Reinforced Self-Compacting Concrete
+</h3>
+
+<p>
+    <strong>Institution:</strong>
+    Saveetha School of Engineering, SIMATS
+</p>
+
+<p>
+    <strong>Research Guide:</strong>
+    Dr. T. S. Lakshmi
+</p>
+
+<div class="ap-metrics">
+
+    <div class="ap-metric">
+        <strong>4</strong>
+        <small>Documented fibre investigations</small>
+    </div>
+
+    <div class="ap-metric">
+        <strong>M20</strong>
+        <small>Reference concrete grade</small>
+    </div>
+
+    <div class="ap-metric">
+        <strong>36</strong>
+        <small>Specimens described per comparison</small>
+    </div>
+
+</div>
+
+<h3 class="ap-title">Research Motivation</h3>
+
+<p>
+    Conventional concrete is relatively weak under
+    tensile and flexural loading. Self-compacting
+    concrete provides improved placement characteristics,
+    while fibre incorporation offers opportunities
+    to investigate mechanical behaviour and
+    crack-resistance mechanisms.
+</p>
+
+<p>
+    The undergraduate research manuscripts examined
+    conventional and fibre-reinforced self-compacting
+    concrete through comparative experimental
+    investigations involving four reinforcement materials.
+</p>
+
+
+<h3 class="ap-title">
+    Experimental Research Design
+</h3>
+
+<p>
+    Each manuscript describes a comparative design
+    involving 18 conventional specimens and 18
+    fibre-reinforced specimens. The studies describe
+    laboratory sample preparation, specimen casting,
+    water curing and mechanical testing.
+</p>
+
+<div class="ap-process">
+
+    <div class="ap-step">
+        <strong>01</strong>
+        <span>Material selection and mix preparation</span>
+    </div>
+
+    <div class="ap-step">
+        <strong>02</strong>
+        <span>Conventional control specimens</span>
+    </div>
+
+    <div class="ap-step">
+        <strong>03</strong>
+        <span>Fibre-reinforced experimental specimens</span>
+    </div>
+
+    <div class="ap-step">
+        <strong>04</strong>
+        <span>Casting and curing</span>
+    </div>
+
+    <div class="ap-step">
+        <strong>05</strong>
+        <span>Mechanical and flexural testing</span>
+    </div>
+
+    <div class="ap-step">
+        <strong>06</strong>
+        <span>Comparative data interpretation</span>
+    </div>
+
+</div>
+
+
+<div class="ap-grid">
+
+    <article class="ap-card">
+
+        <div class="ap-label">
+            Experimental Investigation 01
+        </div>
+
+        <h3>Polypropylene Fibre Reinforced SCC</h3>
+
+        <p>
+            Investigated polypropylene fibre reinforcement
+            in M20 self-compacting concrete, using
+            conventional SCC as a comparative control.
+        </p>
+
+        <h4>Research Focus</h4>
+
+        <ul>
+
+            <li>Flexural resistance and bending behaviour.</li>
+            <li>Potential crack-arresting mechanisms.</li>
+            <li>Comparison of experimental sample groups.</li>
+            <li>Mean and standard deviation analysis.</li>
+
+        </ul>
+
+    </article>
+
+
+    <article class="ap-card">
+
+        <div class="ap-label">
+            Experimental Investigation 02
+        </div>
+
+        <h3>Glass Fibre Reinforced SCC</h3>
+
+        <p>
+            Examined the flexural behaviour of glass
+            fibre-reinforced self-compacting concrete
+            in comparison with conventional M20 SCC.
+        </p>
+
+        <h4>Research Focus</h4>
+
+        <ul>
+
+            <li>Glass fibre incorporation.</li>
+            <li>Concrete behaviour under flexural loading.</li>
+            <li>Mechanical performance comparison.</li>
+            <li>Interpretation of experimental evidence.</li>
+
+        </ul>
+
+    </article>
+
+
+    <article class="ap-card">
+
+        <div class="ap-label">
+            Experimental Investigation 03
+        </div>
+
+        <h3>Plastic Fibre Reinforced SCC</h3>
+
+        <p>
+            Investigated plastic fibres as an
+            alternative reinforcement material
+            within self-compacting concrete.
+        </p>
+
+        <h4>Research Focus</h4>
+
+        <ul>
+
+            <li>Alternative construction materials.</li>
+            <li>Plastic fibre incorporation.</li>
+            <li>Flexural strength at different curing ages.</li>
+            <li>Resource-efficiency research potential.</li>
+
+        </ul>
+
+    </article>
+
+
+    <article class="ap-card">
+
+        <div class="ap-label">
+            Experimental Investigation 04
+        </div>
+
+        <h3>Steel Fibre Reinforced SCC</h3>
+
+        <p>
+            Examined steel fibre reinforcement
+            and the mechanical behaviour of
+            self-compacting concrete in relation
+            to conventional control specimens.
+        </p>
+
+        <h4>Research Focus</h4>
+
+        <ul>
+
+            <li>Steel fibre reinforcement.</li>
+            <li>Mechanical strength assessment.</li>
+            <li>Flexural performance.</li>
+            <li>Comparative materials investigation.</li>
+
+        </ul>
+
+    </article>
+
+</div>
+
+
+<h3 class="ap-title">
+    Experimental and Research Competencies
+</h3>
+
+<ul>
+
+    <li>Concrete laboratory procedures.</li>
+    <li>Experimental comparison of material compositions.</li>
+    <li>Control and experimental group methodology.</li>
+    <li>Specimen preparation, casting and curing.</li>
+    <li>Flexural strength testing principles.</li>
+    <li>Statistical data interpretation.</li>
+    <li>Technical manuscript preparation.</li>
+    <li>Critical evaluation of material performance.</li>
+
+</ul>
+
+<div class="ap-summary">
+
+    <strong>Academic Research Scope</strong>
+
+    <p>
+        These investigations are presented as
+        undergraduate experimental academic work.
+        Numerical findings are not reproduced here
+        because the original manuscripts contain
+        inconsistencies requiring further verification.
+    </p>
+
+</div>
+
+`;
+
+ugGallery.before(ug);
+
+/*
+Keep existing research cards and original photographs.
+Avoid removing any previously uploaded laboratory media.
+*/
+
+}
+
+})();
+</script>
+
 
 
 
