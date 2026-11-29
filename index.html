@@ -5390,6 +5390,61 @@ document.querySelectorAll("#career-pathways .career-download")
 })();
 </script>
 
+<script>
+(() => {
+    const photo = document.getElementById("simam-photo");
+    if (!photo) return;
+
+    const card = photo.parentElement;
+    const grid = card.parentElement;
+
+    grid.after(photo);
+
+    photo.style.cssText = `
+        width: 100%;
+        max-width: 850px;
+        margin: 40px auto;
+        padding: 18px;
+        box-sizing: border-box;
+        background: #fffdf8;
+        border: 1px solid #dcd4c6;
+        border-radius: 12px;
+        box-shadow: 0 8px 25px rgba(65,50,30,0.08);
+        font-family: "Times New Roman", serif;
+    `;
+
+    const img = photo.querySelector("img");
+
+    if (img) {
+        img.style.cssText = `
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+            border-radius: 8px;
+        `;
+
+        img.onload = () => {
+            photo.style.display = "block";
+        };
+
+        img.onerror = () => {
+            photo.style.display = "none";
+        };
+
+        img.loading = "eager";
+        img.src = "./simam-2022.jpg";
+    }
+
+    const caption = photo.querySelector("figcaption");
+
+    if (caption) {
+        caption.style.textAlign = "center";
+        caption.style.padding = "22px 10px 8px";
+    }
+})();
+</script>
+
 
 
 
