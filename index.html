@@ -5445,6 +5445,230 @@ document.querySelectorAll("#career-pathways .career-download")
 })();
 </script>
 
+<script>
+(() => {
+
+    const experience = document.getElementById("experience");
+
+    if (!experience) return;
+
+    const roles = [...experience.querySelectorAll(".timeline-item")];
+
+    const bdx = roles.find(el =>
+        el.textContent.includes("BDX Smart Homes"));
+
+    const nexa = roles.find(el =>
+        el.textContent.includes("Nexa Real"));
+
+    const style = document.createElement("style");
+
+    style.textContent = `
+        #experience .timeline-item {
+            background: #fffdf8;
+            border: 1px solid #ded5c7;
+            border-radius: 12px;
+            padding: clamp(20px, 4vw, 40px);
+            margin-bottom: 35px;
+            box-shadow: 0 8px 25px rgba(65,50,30,0.05);
+            font-family: "Times New Roman", serif;
+        }
+
+        #experience .timeline-item h3 {
+            font-size: clamp(27px, 3vw, 36px);
+            color: #71553b;
+        }
+
+        #experience .experience-detail h4 {
+            font-size: 23px;
+            color: #71553b;
+            margin: 25px 0 10px;
+        }
+
+        #experience .experience-detail li {
+            margin-bottom: 12px;
+            line-height: 1.8;
+        }
+
+        #experience .experience-detail ul {
+            padding-left: 22px;
+        }
+
+        #experience .experience-highlight {
+            background: #f1ede4;
+            border-left: 3px solid #96754d;
+            padding: 22px;
+            margin: 25px 0;
+            border-radius: 5px;
+        }
+    `;
+
+    document.head.appendChild(style);
+
+    function updateRole(role, content) {
+
+        if (!role) return;
+
+        const list = role.querySelector("ul");
+        const detail = document.createElement("div");
+
+        detail.className = "experience-detail";
+        detail.innerHTML = content;
+
+        if (list) {
+            list.replaceWith(detail);
+        } else {
+            role.appendChild(detail);
+        }
+    }
+
+    updateRole(bdx, `
+
+        <div class="experience-highlight">
+            <h4>Residential Construction &amp; Site Delivery</h4>
+
+            Project exposure includes G+5 and G+8 residential
+            buildings, gated-community villas and duplex houses.
+        </div>
+
+        <h4>Structural Engineering &amp; Site Execution</h4>
+
+        <ul>
+            <li>Coordinated reinforced concrete construction
+            activities involving columns, beams, slabs,
+            lintels, sill beams and associated structural elements.</li>
+
+            <li>Supported reinforcement and formwork inspections,
+            dimensional checks, de-shuttering activities and
+            concrete curing in accordance with project requirements.</li>
+
+            <li>Reviewed architectural and structural drawings
+            to interpret grid locations, dimensions, levels,
+            structural details and construction requirements.</li>
+        </ul>
+
+        <h4>Quality Control &amp; Technical Inspection</h4>
+
+        <ul>
+            <li>Monitored masonry, plastering, waterproofing
+            and finishing activities, supporting compliance
+            with drawings and workmanship requirements.</li>
+
+            <li>Performed site measurements and dimensional
+            verification using laser measuring instruments
+            and established reference levels.</li>
+
+            <li>Identified discrepancies between site conditions
+            and drawing requirements, supporting communication
+            with the relevant engineering personnel.</li>
+
+            <li>Supported material quality checks involving
+            bricks, manufactured sand and other construction
+            materials.</li>
+        </ul>
+
+        <h4>Quantity Assessment &amp; Project Coordination</h4>
+
+        <ul>
+            <li>Undertook quantity assessment and site measurements
+            for construction activities, including plastering,
+            flooring and finishing works.</li>
+
+            <li>Monitored construction progress and coordinated
+            work activities with engineers, site personnel
+            and subcontractors.</li>
+
+            <li>Supported construction sequencing, material
+            coordination and day-to-day site documentation.</li>
+        </ul>
+
+        <h4>Digital Construction &amp; Documentation</h4>
+
+        <ul>
+            <li>Used Zoho for construction-related documentation
+            and reporting workflows.</li>
+
+            <li>Gained exposure to architectural visualisation
+            and digital coordination workflows involving
+            Rhinoceros, Unreal Engine and Twinmotion.</li>
+
+            <li>Developed practical understanding of the
+            relationship between digital project information,
+            multidisciplinary coordination and physical
+            construction activities.</li>
+        </ul>
+
+        <div class="experience-highlight">
+            <strong>Professional Competencies</strong><br>
+            Site Engineering · Quality Control · Quantity
+            Assessment · Drawing Interpretation · Construction
+            Coordination · Digital Documentation
+        </div>
+
+    `);
+
+    updateRole(nexa, `
+
+        <div class="experience-highlight">
+            <h4>Residential Renovation &amp; Interior Fit-Out</h4>
+
+            Practical experience in G+3 residential renovation,
+            architectural coordination, interior improvement
+            and material installation.
+        </div>
+
+        <h4>Architectural Coordination &amp; Space Planning</h4>
+
+        <ul>
+            <li>Worked with architectural design requirements
+            to support renovation and interior fit-out activities.</li>
+
+            <li>Assisted with space allocation, interior layouts,
+            furniture positioning and the practical implementation
+            of architectural design intent.</li>
+
+            <li>Coordinated site requirements with architectural
+            personnel and installation teams.</li>
+        </ul>
+
+        <h4>Interior Materials &amp; Finishing Systems</h4>
+
+        <ul>
+            <li>Supported cabinetry, cupboards, tables and
+            furniture installation activities.</li>
+
+            <li>Coordinated poly marble sheet wall finishes
+            as an alternative to conventional painted surfaces.</li>
+
+            <li>Monitored termite-prevention treatments and
+            associated material-protection requirements.</li>
+
+            <li>Supported material coordination, dimensional
+            verification and finishing-work quality checks.</li>
+        </ul>
+
+        <h4>Construction Management &amp; Practical Learning</h4>
+
+        <ul>
+            <li>Developed practical understanding of renovation
+            sequencing, material selection, architectural
+            detailing and multidisciplinary communication.</li>
+
+            <li>Gained experience connecting design requirements
+            with actual site constraints and installation methods.</li>
+        </ul>
+
+        <div class="experience-highlight">
+            <strong>Professional Competencies</strong><br>
+            Residential Renovation · Interior Fit-Out ·
+            Architectural Coordination · Material Management ·
+            Finishing Works · Quality Inspection
+        </div>
+
+    `);
+
+})();
+</script>
+
 
 
 
