@@ -5308,6 +5308,20 @@ document.querySelectorAll("#career-pathways .career-download")
     }
 });
 </script>
+<script>
+document.querySelectorAll("#career-pathways .career-download")
+.forEach(link => {
+
+    if (link.textContent.includes("Industry")) {
+        link.href = "./Mohammad_Imtiyaz_Haneef_cv_industry_.pdf";
+    }
+
+    if (link.textContent.includes("Academic")) {
+        link.href = "./Mohammad_Imtiyaz_Haneef_Academic_CV.pdf";
+    }
+
+});
+</script>
 
 
 
