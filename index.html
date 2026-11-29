@@ -5067,6 +5067,240 @@ if (navigation) {
 })();
 </script>
 
+<script>
+(() => {
+
+const home = document.getElementById("home");
+
+if (!home || document.getElementById("career-pathways")) return;
+
+const style = document.createElement("style");
+
+style.textContent = `
+
+#career-pathways {
+    margin: 45px 0 65px;
+    padding: 35px 0;
+    border-bottom: 1px solid #dcd4c6;
+    font-family: "Times New Roman", Times, serif;
+}
+
+#career-pathways .career-label {
+    color: #71553b;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+#career-pathways h2 {
+    font-size: clamp(34px, 4vw, 52px);
+    line-height: 1.15;
+    color: #292721;
+    margin-bottom: 20px;
+}
+
+#career-pathways p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #59544c;
+}
+
+.career-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 30px;
+}
+
+.career-card {
+    background: #fffdf8;
+    border: 1px solid #dcd4c6;
+    border-top: 3px solid #96754d;
+    border-radius: 8px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.career-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(65,50,30,0.09);
+}
+
+.career-card h3 {
+    color: #71553b;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.career-card ul {
+    padding-left: 20px;
+    margin: 18px 0 28px;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.career-download {
+    display: block;
+    margin-top: auto;
+    padding: 15px 20px;
+    background: #514638;
+    color: white !important;
+    text-decoration: none !important;
+    text-align: center;
+    font-size: 17px;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+.career-download:hover {
+    background: #71553b;
+}
+
+.career-secondary {
+    display: block;
+    margin-top: 14px;
+    text-align: center;
+    color: #71553b !important;
+    font-weight: bold;
+}
+
+.career-location {
+    margin-top: 25px;
+    color: #71553b;
+    font-size: 16px;
+}
+
+@media (max-width: 700px) {
+    .career-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .career-card {
+        padding: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .career-card,
+    .career-download {
+        transition: none;
+    }
+
+    .career-card:hover {
+        transform: none;
+    }
+}
+
+`;
+
+document.head.appendChild(style);
+
+const pathways = document.createElement("div");
+
+pathways.id = "career-pathways";
+
+pathways.innerHTML = `
+
+<div class="career-label">
+PROFESSIONAL &amp; ACADEMIC OPPORTUNITIES
+</div>
+
+<h2>Engineering Practice. Research Ambition.</h2>
+
+<p>
+Bridging practical civil engineering, construction
+management and interdisciplinary research to address
+real-world engineering challenges, advance digital
+transformation and contribute to sustainable innovation.
+Open to international professional opportunities
+and fully funded doctoral research.
+</p>
+
+<div class="career-grid">
+
+    <article class="career-card">
+
+        <h3>For Employers</h3>
+
+        <p>
+        UK-qualified construction management professional
+        with practical experience in residential construction,
+        site supervision and technical coordination.
+        </p>
+
+        <ul>
+            <li>Civil and Site Engineering</li>
+            <li>Planning and Project Controls</li>
+            <li>Quality Control and Assurance</li>
+            <li>Quantity Surveying and Estimation</li>
+            <li>Construction and Project Management</li>
+            <li>International Engineering Opportunities</li>
+        </ul>
+
+        <a class="career-download"
+        href="./Mohammad_Imtiyaz_Haneef_cv_industry_.pdf"
+        download>
+        Download Industry CV &darr;
+        </a>
+
+        <a class="career-secondary" href="#experience">
+        Explore Professional Experience &rarr;
+        </a>
+
+    </article>
+
+    <article class="career-card">
+
+        <h3>For Academics</h3>
+
+        <p>
+        MSc Construction Management graduate with
+        experience in qualitative research,
+        experimental concrete materials and
+        emerging engineering technologies.
+        </p>
+
+        <ul>
+            <li>Fully Funded PhD Opportunities</li>
+            <li>Interdisciplinary Engineering Research</li>
+            <li>BIM and Digital Transformation</li>
+            <li>Sustainable Construction Materials</li>
+            <li>Advanced Construction Technologies</li>
+            <li>International Research Collaboration</li>
+        </ul>
+
+        <a class="career-download"
+        href="./Mohammad_Imtiyaz_Haneef_Academic_CV.pdf"
+        download>
+        Download Academic CV &darr;
+        </a>
+
+        <a class="career-secondary" href="#research">
+        Explore Academic Research &rarr;
+        </a>
+
+    </article>
+
+</div>
+
+<div class="career-location">
+Chennai, India &nbsp; | &nbsp;
+Open to International Relocation &nbsp; | &nbsp;
+Professional and Academic Collaboration
+</div>
+
+`;
+
+home.after(pathways);
+
+})();
+</script>
+
+
 
 
 
