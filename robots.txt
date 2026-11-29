@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://mohammadimtiyazyaz12.github.io/sitemap.xml
