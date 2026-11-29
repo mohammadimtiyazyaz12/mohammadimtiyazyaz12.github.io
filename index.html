@@ -3698,6 +3698,679 @@ Avoid removing any previously uploaded laboratory media.
 })();
 </script>
 
+<script>
+(() => {
+
+const about = document.getElementById("about");
+
+if (!about) return;
+
+const style = document.createElement("style");
+
+style.textContent = `
+
+.mih-about-headline {
+    font-size: clamp(34px, 5vw, 58px);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -2px;
+    color: #171717;
+    max-width: 1000px;
+    margin: 20px 0;
+}
+
+.mih-about-subtitle {
+    color: #626262;
+    font-size: 17px;
+    margin-bottom: 35px;
+}
+
+.mih-about-text {
+    max-width: 1050px;
+    font-size: 16px;
+    line-height: 1.95;
+    color: #4d4d4d;
+}
+
+.mih-about-text p {
+    margin-bottom: 22px;
+}
+
+.mih-about-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin: 35px 0;
+}
+
+.mih-about-card {
+    padding: 32px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    background: #ffffff;
+    transition: transform 0.25s,
+                box-shadow 0.25s;
+}
+
+.mih-about-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+}
+
+.mih-about-number {
+    font-size: 36px;
+    font-weight: 300;
+    color: #969696;
+    margin-bottom: 18px;
+}
+
+.mih-about-card h3 {
+    font-size: 23px;
+    line-height: 1.4;
+    letter-spacing: -0.5px;
+    margin-bottom: 15px;
+}
+
+.mih-about-card p {
+    color: #555555;
+    font-size: 15px;
+    line-height: 1.85;
+    margin-bottom: 15px;
+}
+
+.mih-about-label {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #626262;
+    margin-bottom: 15px;
+}
+
+.mih-about-vision {
+    padding: 35px;
+    border-left: 3px solid #171717;
+    background: #ffffff;
+    margin: 40px 0;
+}
+
+.mih-about-vision h3 {
+    font-size: 30px;
+    letter-spacing: -0.8px;
+    margin-bottom: 18px;
+}
+
+.mih-about-vision p {
+    font-size: 16px;
+    color: #555555;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.mih-about-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.mih-about-links a {
+    padding: 13px 22px;
+    border: 1px solid #171717;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    color: #171717;
+}
+
+.mih-about-links a:hover {
+    background: #171717;
+    color: #ffffff;
+}
+
+@media (max-width: 750px) {
+
+    .mih-about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mih-about-card,
+    .mih-about-vision {
+        padding: 22px;
+    }
+
+    .mih-about-headline {
+        letter-spacing: -1px;
+    }
+}
+
+`;
+
+document.head.appendChild(style);
+
+about.innerHTML = `
+
+<div class="mih-about-label">
+    01 / Professional Identity
+</div>
+
+<h2 class="mih-about-headline">
+    Bridging Engineering,<br>
+    Research & Innovation.
+</h2>
+
+<p class="mih-about-subtitle">
+    Civil Engineering · Construction Management ·
+    Digital Transformation · Interdisciplinary Research
+</p>
+
+<div class="mih-about-text">
+
+    <p>
+        I am a UK-educated construction management
+        professional with a multidisciplinary background
+        in civil engineering, construction delivery,
+        experimental research and digital innovation.
+        My academic and professional journey spans
+        India and the United Kingdom, bringing together
+        engineering fundamentals, commercial awareness,
+        analytical thinking and practical construction
+        experience.
+    </p>
+
+    <p>
+        I hold a Master of Science in Construction
+        Management from the University of Salford,
+        United Kingdom, and a Bachelor of Engineering
+        in Civil Engineering from Saveetha Institute
+        of Medical and Technical Sciences (SIMATS),
+        India.
+    </p>
+
+    <p>
+        My postgraduate education developed my
+        understanding of strategic procurement,
+        construction finance, project planning,
+        risk management, environmental health and safety,
+        integrated design and delivery systems,
+        sustainable construction and organisational
+        decision-making.
+    </p>
+
+    <p>
+        Alongside my academic development, my practical
+        construction experience has strengthened my
+        understanding of the relationship between
+        engineering theory, architectural design intent,
+        site execution, construction quality and
+        multidisciplinary project coordination.
+    </p>
+
+    <p>
+        I am particularly interested in understanding
+        how research, emerging technologies and
+        collaborative working practices can contribute
+        to more efficient, resilient and sustainable
+        engineering outcomes. My interests are not
+        restricted to a single discipline, and I
+        welcome opportunities to explore new research
+        areas where engineering knowledge can contribute
+        to meaningful scientific and technological
+        advancement.
+    </p>
+
+</div>
+
+
+<div class="mih-about-grid">
+
+
+<!-- ENGINEERING EXPERIENCE -->
+
+<article class="mih-about-card">
+
+    <div class="mih-about-number">01</div>
+
+    <div class="mih-about-label">
+        Professional Practice
+    </div>
+
+    <h3>
+        Engineering & Construction Delivery
+    </h3>
+
+    <p>
+        My professional experience encompasses
+        residential construction, site engineering,
+        renovation, interior fit-out and architectural
+        coordination.
+    </p>
+
+    <p>
+        Through exposure to gated-community villas,
+        duplex residences and multi-storey residential
+        developments, I have developed practical
+        understanding of reinforced concrete construction,
+        reinforcement arrangements, formwork,
+        masonry, finishing activities and construction
+        sequencing.
+    </p>
+
+    <p>
+        My experience also includes interpreting
+        architectural and structural documentation,
+        monitoring site activities, coordinating
+        construction teams, reviewing material quality
+        and maintaining project documentation.
+    </p>
+
+    <p>
+        These experiences have strengthened my ability
+        to connect technical requirements with
+        practical construction constraints and
+        project delivery objectives.
+    </p>
+
+    <span class="tag">Site Engineering</span>
+    <span class="tag">Residential Construction</span>
+    <span class="tag">Technical Coordination</span>
+    <span class="tag">Quality Management</span>
+
+</article>
+
+
+<!-- ACADEMIC RESEARCH -->
+
+<article class="mih-about-card">
+
+    <div class="mih-about-number">02</div>
+
+    <div class="mih-about-label">
+        Academic Investigation
+    </div>
+
+    <h3>
+        Experimental & Qualitative Research
+    </h3>
+
+    <p>
+        My academic research experience spans both
+        experimental engineering investigations and
+        qualitative construction management research.
+    </p>
+
+    <p>
+        During my undergraduate studies, I investigated
+        the flexural behaviour of fibre-reinforced
+        self-compacting concrete, exploring polypropylene,
+        glass, plastic and steel fibre reinforcement
+        through comparative laboratory studies.
+    </p>
+
+    <p>
+        My postgraduate dissertation examined the
+        influence of Building Information Modelling
+        on construction project management and
+        efficiency, considering technological,
+        organisational and financial barriers to adoption.
+    </p>
+
+    <p>
+        These investigations developed my understanding
+        of experimental methodology, critical literature
+        evaluation, statistical interpretation,
+        qualitative research, thematic analysis
+        and technical research documentation.
+    </p>
+
+    <span class="tag">Experimental Research</span>
+    <span class="tag">Concrete Technology</span>
+    <span class="tag">Qualitative Research</span>
+    <span class="tag">Thematic Analysis</span>
+
+</article>
+
+
+<!-- DIGITAL TECHNOLOGY -->
+
+<article class="mih-about-card">
+
+    <div class="mih-about-number">03</div>
+
+    <div class="mih-about-label">
+        Technology & Transformation
+    </div>
+
+    <h3>
+        Digital Engineering & Emerging Technologies
+    </h3>
+
+    <p>
+        I am interested in the transformation of
+        engineering and construction through digital
+        technologies, collaborative information systems
+        and integrated project delivery.
+    </p>
+
+    <p>
+        My academic work has explored Building
+        Information Modelling, digital collaboration,
+        artificial intelligence, digital twins,
+        interoperability and the relationship between
+        technology adoption and organisational capability.
+    </p>
+
+    <p>
+        My professional and academic exposure includes
+        construction planning software, architectural
+        visualisation workflows, digital model review
+        and project information management.
+    </p>
+
+    <p>
+        I aim to further investigate how digital
+        technologies can support engineering
+        decision-making, improve coordination and
+        contribute to sustainable infrastructure
+        and built-environment development.
+    </p>
+
+    <span class="tag">BIM</span>
+    <span class="tag">Digital Construction</span>
+    <span class="tag">Artificial Intelligence</span>
+    <span class="tag">Integrated Delivery</span>
+
+</article>
+
+
+<!-- SUSTAINABILITY -->
+
+<article class="mih-about-card">
+
+    <div class="mih-about-number">04</div>
+
+    <div class="mih-about-label">
+        Future Engineering
+    </div>
+
+    <h3>
+        Sustainable Infrastructure & Innovation
+    </h3>
+
+    <p>
+        My interests include developing an understanding
+        of engineering approaches that respond to
+        environmental challenges, resource limitations
+        and the evolving requirements of modern society.
+    </p>
+
+    <p>
+        Through my academic coursework, I have explored
+        sustainable procurement, modern methods of
+        construction, off-site manufacturing,
+        circular economy principles and environmental
+        performance.
+    </p>
+
+    <p>
+        My self-initiated technical concept studies
+        further explore autonomous lunar construction,
+        sustainable warehouse refurbishment and
+        the integration of 3D concrete printing
+        within residential construction.
+    </p>
+
+    <p>
+        These conceptual investigations reflect my
+        curiosity about unconventional engineering
+        challenges and the potential for combining
+        established engineering knowledge with
+        emerging technological approaches.
+    </p>
+
+    <span class="tag">Sustainable Infrastructure</span>
+    <span class="tag">3D Concrete Printing</span>
+    <span class="tag">Modern Construction Methods</span>
+    <span class="tag">Circular Economy</span>
+
+</article>
+
+
+<!-- LEADERSHIP -->
+
+<article class="mih-about-card">
+
+    <div class="mih-about-number">05</div>
+
+    <div class="mih-about-label">
+        Leadership & Collaboration
+    </div>
+
+    <h3>
+        People, Leadership & Community Engagement
+    </h3>
+
+    <p>
+        I consider leadership, communication and
+        collaboration essential components of
+        successful engineering and research environments.
+    </p>
+
+    <p>
+        During my undergraduate education at SIMATS,
+        I held cultural leadership responsibilities,
+        progressing through team coordination and
+        vice-captaincy to serving as a cultural
+        team captain.
+    </p>
+
+    <p>
+        My leadership experience included coordinating
+        large-scale student participation, organising
+        activities, working with diverse teams and
+        contributing to successful competitive events.
+    </p>
+
+    <p>
+        At the University of Salford, my involvement
+        with the Indian Society extended this
+        experience into an international environment
+        through cultural events, student engagement
+        and community support.
+    </p>
+
+    <span class="tag">Leadership</span>
+    <span class="tag">Team Coordination</span>
+    <span class="tag">Cultural Engagement</span>
+    <span class="tag">Communication</span>
+
+</article>
+
+
+<!-- GLOBAL PERSPECTIVE -->
+
+<article class="mih-about-card">
+
+    <div class="mih-about-number">06</div>
+
+    <div class="mih-about-label">
+        International Perspective
+    </div>
+
+    <h3>
+        Global Education & Professional Development
+    </h3>
+
+    <p>
+        Studying and engaging with academic and
+        professional communities across India and
+        the United Kingdom has broadened my perspective
+        on engineering education, construction
+        management and collaborative problem-solving.
+    </p>
+
+    <p>
+        My UK postgraduate experience introduced me
+        to international construction management
+        practices, public-sector procurement,
+        regulatory frameworks, commercial appraisal
+        and multidisciplinary academic investigation.
+    </p>
+
+    <p>
+        I value continuous learning and adaptability,
+        particularly when working across different
+        professional disciplines, cultural environments
+        and technological contexts.
+    </p>
+
+    <p>
+        I welcome international professional
+        opportunities and research collaborations
+        that enable me to apply my existing knowledge
+        while developing new technical and scientific
+        capabilities.
+    </p>
+
+    <span class="tag">International Education</span>
+    <span class="tag">Adaptability</span>
+    <span class="tag">Multidisciplinary Collaboration</span>
+
+</article>
+
+</div>
+
+
+<!-- RESEARCH VISION -->
+
+<div class="mih-about-vision">
+
+    <div class="mih-about-label">
+        Research Vision & Long-Term Ambition
+    </div>
+
+    <h3>
+        Engineering Knowledge with a Purpose.
+    </h3>
+
+    <p>
+        My long-term ambition is to contribute to
+        the advancement of engineering knowledge
+        through rigorous research, technological
+        innovation and practical problem-solving.
+    </p>
+
+    <p>
+        I am interested in pursuing fully funded
+        doctoral research and contributing to
+        established research groups working on
+        scientifically meaningful and technically
+        challenging problems.
+    </p>
+
+    <p>
+        Although my academic foundations are in
+        civil engineering and construction management,
+        I remain open to interdisciplinary research
+        across engineering, materials science,
+        digital technologies, environmental systems
+        and other emerging research domains.
+    </p>
+
+    <p>
+        I am particularly motivated by opportunities
+        that combine theoretical investigation with
+        practical application, encourage collaboration
+        across disciplines and contribute to
+        solutions with long-term societal,
+        environmental or technological value.
+    </p>
+
+    <p>
+        My objective is to continuously develop as
+        an engineering professional and researcher,
+        contributing to projects that advance
+        knowledge, strengthen professional practice
+        and address complex real-world challenges.
+    </p>
+
+</div>
+
+
+<!-- PROFESSIONAL PHILOSOPHY -->
+
+<div class="mih-about-vision">
+
+    <div class="mih-about-label">
+        Professional Philosophy
+    </div>
+
+    <h3>
+        Curiosity. Integrity. Collaboration.
+    </h3>
+
+    <p>
+        I believe engineering progress depends on
+        the ability to question existing approaches,
+        evaluate evidence critically and remain
+        receptive to new ideas.
+    </p>
+
+    <p>
+        My approach to professional and academic
+        development is founded on continuous learning,
+        responsible engineering practice, intellectual
+        curiosity and respect for the expertise
+        of others.
+    </p>
+
+    <p>
+        Through this portfolio, I present the
+        academic studies, experimental investigations,
+        practical construction experiences and
+        conceptual engineering projects that
+        collectively reflect my development,
+        interests and future aspirations.
+    </p>
+
+</div>
+
+
+<div class="mih-about-links">
+
+    <a href="#education">
+        Academic Portfolio
+    </a>
+
+    <a href="#experience">
+        Professional Experience
+    </a>
+
+    <a href="#research">
+        Research Investigations
+    </a>
+
+    <a href="#projects">
+        Engineering Innovations
+    </a>
+
+    <a href="#leadership">
+        Leadership
+    </a>
+
+    <a href="#contact">
+        Let's Connect
+    </a>
+
+</div>
+
+`;
+
+})();
+</script>
+
+
 
 
 
