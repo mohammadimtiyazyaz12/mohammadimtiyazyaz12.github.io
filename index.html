@@ -1424,6 +1424,34 @@ document.querySelectorAll("#featured-projects a[href]").forEach(link => {
 })();
 </script>
 
+<script>
+(() => {
+    const drawingFiles = [
+        "KSJ_RES R.C DET. OF FOOTING - COLUMN LAYOUT.pdf",
+        "KSJ_RES GF GFC LAYOUT.pdf",
+        "KSJ_RES GF ROOF BEAM COLUMN RAISING LAYOUT.pdf",
+        "KSJ_RES_BORE POINT.pdf",
+        "4.KSJ_RES_AREA_STATEMENT__OPTION-01 13-07-2026.pdf",
+        "AS_RES FF GFC.pdf",
+        "AS_RES GFC_merged 2 3.pdf",
+        "DV_RES FF ELECTRICAL LAYOUT 26-09-2026 152223203.pdf"
+    ];
+
+    document.querySelectorAll("#drawing-list a")
+        .forEach((link, index) => {
+            if (!drawingFiles[index]) return;
+
+            link.href = "./" +
+                encodeURIComponent(drawingFiles[index]);
+
+            link.target = "_blank";
+            link.rel = "noopener";
+            link.textContent = "View Engineering Drawing";
+        });
+})();
+</script>
+
+
 
 
 
