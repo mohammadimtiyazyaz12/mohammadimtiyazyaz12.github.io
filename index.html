@@ -1451,6 +1451,77 @@ document.querySelectorAll("#featured-projects a[href]").forEach(link => {
 })();
 </script>
 
+<script>
+(() => {
+    const contact = document.getElementById("contact");
+    if (!contact) return;
+
+    contact.innerHTML = `
+        <div class="eyebrow">10 / Contact</div>
+
+        <h2 class="section-heading">
+            Let's Connect
+        </h2>
+
+        <p class="section-description">
+            Open to international engineering opportunities,
+            fully funded doctoral research, interdisciplinary
+            research collaborations and innovative projects.
+        </p>
+
+        <div class="grid">
+
+            <article class="card">
+                <div class="card-content">
+                    <h3>Email</h3>
+                    <p>Professional and academic enquiries</p>
+                    <a class="button-outline"
+                       href="mailto:imtiyazyaz3@gmail.com">
+                        imtiyazyaz3@gmail.com
+                    </a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-content">
+                    <h3>LinkedIn</h3>
+                    <p>Professional network and career portfolio</p>
+                    <a class="button"
+                       href="https://www.linkedin.com/in/mohammad-imtiyaz-haneef-4bab1032a/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        Connect on LinkedIn
+                    </a>
+                </div>
+            </article>
+
+            <article class="card">
+                <div class="card-content">
+                    <h3>Global Opportunities</h3>
+                    <p>Based in Chennai, India.</p>
+                    <p>
+                        Open to international relocation,
+                        engineering employment and doctoral
+                        research opportunities.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+    `;
+
+    const nav = document.querySelector(".nav-links");
+
+    if (nav && !nav.querySelector('a[href="#contact"]')) {
+        const link = document.createElement("a");
+        link.href = "#contact";
+        link.textContent = "Contact";
+        nav.appendChild(link);
+    }
+})();
+</script>
+
+
 
 
 
