@@ -1352,4 +1352,28 @@ document.querySelectorAll("#featured-projects a[href]").forEach(link => {
 })();
 </script>
 
+<script>
+(() => {
+    const photos = [
+        "society-team.jpg",
+        "society-banner.jpg"
+    ];
+
+    document.querySelectorAll("#society-photos img")
+        .forEach((img, index) => {
+            if (!photos[index]) return;
+
+            img.onload = function() {
+                img.style.display = "block";
+                if (img.nextElementSibling) {
+                    img.nextElementSibling.style.display = "none";
+                }
+            };
+
+            img.src = "./" + photos[index];
+        });
+})();
+</script>
+
+
 
