@@ -7,26 +7,21 @@
 
 <title>Mohammad Imtiyaz Haneef | Engineering & Research Portfolio</title>
 
-<meta name="description" content="Professional and academic portfolio of Mohammad Imtiyaz Haneef, civil engineer and MSc Construction Management graduate from the University of Salford, United Kingdom.">
+<meta name="description" content="Civil Engineering, Construction Management, Digital Construction and Academic Research Portfolio of Mohammad Imtiyaz Haneef.">
 
 <style>
-
-/* ================= GLOBAL DESIGN ================= */
-
 :root {
-    --bg: #07111f;
-    --surface: #101e30;
-    --surface2: #14263b;
-    --text: #f1f5f9;
-    --muted: #a3b4ca;
-    --accent: #38bdf8;
-    --border: #263b52;
+    --background: #ffffff;
+    --text: #171717;
+    --muted: #626262;
+    --border: #e1e1e1;
+    --light: #f6f6f6;
 }
 
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 html {
@@ -35,317 +30,161 @@ html {
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: var(--bg);
+    background: var(--background);
     color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
     line-height: 1.75;
 }
 
 a {
-    color: inherit;
+    color: #171717;
     text-decoration: none;
 }
 
-button {
-    font: inherit;
-    cursor: pointer;
-}
-
-.container {
-    width: min(1180px, 90%);
-    margin: auto;
-}
-
-section {
-    padding: 90px 0;
-}
-
-::selection {
-    background: var(--accent);
-    color: var(--bg);
-}
-
-/* ================= NAVIGATION ================= */
-
-header {
+nav {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(7,17,31,0.95);
-    backdrop-filter: blur(18px);
+    background: #ffffff;
     border-bottom: 1px solid var(--border);
 }
 
-nav {
-    min-height: 75px;
+.nav-inner {
+    max-width: 1350px;
+    margin: auto;
+    padding: 22px 5%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
 }
 
 .logo {
-    font-size: 26px;
+    font-size: 28px;
     font-weight: 900;
-    letter-spacing: -1px;
-}
-
-.logo span {
-    color: var(--accent);
+    letter-spacing: -2px;
 }
 
 .nav-links {
     display: flex;
-    gap: 23px;
-    align-items: center;
-    list-style: none;
-}
-
-.nav-links a {
+    gap: 24px;
+    flex-wrap: wrap;
     font-size: 13px;
-    color: var(--muted);
-    transition: .3s;
+    font-weight: 600;
 }
 
 .nav-links a:hover {
-    color: var(--accent);
+    text-decoration: underline;
 }
 
-.menu-toggle {
-    display: none;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: white;
-    padding: 7px 14px;
-    border-radius: 6px;
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 0 5%;
 }
-
-/* ================= HERO SECTION ================= */
 
 .hero {
-    min-height: 88vh;
+    min-height: 78vh;
     display: flex;
-    align-items: center;
-    position: relative;
-    overflow: hidden;
-    background:
-        linear-gradient(90deg,
-        rgba(7,17,31,.97),
-        rgba(7,17,31,.65)),
-        repeating-linear-gradient(
-        90deg,
-        transparent 0,
-        transparent 59px,
-        rgba(56,189,248,.06) 60px),
-        repeating-linear-gradient(
-        0deg,
-        transparent 0,
-        transparent 59px,
-        rgba(56,189,248,.06) 60px);
-}
-
-.hero::after {
-    content: "";
-    position: absolute;
-    width: 550px;
-    height: 550px;
-    background: radial-gradient(
-        circle,
-        rgba(14,165,233,.18),
-        transparent 70%);
-    right: -120px;
-    top: -70px;
-    pointer-events: none;
-}
-
-.hero-grid {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    align-items: center;
-    gap: 50px;
+    flex-direction: column;
+    justify-content: center;
+    padding: 95px 0;
 }
 
 .eyebrow {
-    color: var(--accent);
-    font-size: 12px;
-    letter-spacing: 3px;
-    font-weight: bold;
     text-transform: uppercase;
-    margin-bottom: 20px;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 18px;
 }
 
 .hero h1 {
-    font-size: clamp(42px, 6vw, 82px);
+    font-size: clamp(46px, 7vw, 95px);
     line-height: 1.08;
     letter-spacing: -3px;
     margin-bottom: 24px;
 }
 
-.hero h1 span {
-    color: var(--accent);
-}
-
 .hero h2 {
-    font-size: 23px;
-    font-weight: 400;
-    color: #cbd5e1;
-    margin-bottom: 18px;
+    font-size: clamp(20px, 3vw, 29px);
+    font-weight: 500;
+    margin-bottom: 22px;
 }
 
 .hero p {
+    max-width: 800px;
     color: var(--muted);
-    max-width: 690px;
-    font-size: 16px;
+    font-size: 17px;
 }
 
-.hero-actions {
+.buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 14px;
     margin-top: 30px;
 }
 
-.btn {
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    padding: 12px 24px;
-    border-radius: 7px;
+.button {
+    display: inline-block;
+    background: #171717;
+    color: white;
+    padding: 13px 23px;
+    border-radius: 5px;
     font-size: 14px;
-    font-weight: bold;
-    transition: .3s;
-    border: 1px solid transparent;
+    font-weight: 600;
 }
 
-.btn-primary {
-    background: var(--accent);
-    color: #07111f;
+.button-outline {
+    display: inline-block;
+    border: 1px solid #171717;
+    padding: 12px 23px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 600;
 }
 
-.btn-outline {
-    border-color: var(--border);
-    background: transparent;
-    color: var(--text);
+.button:hover,
+.button-outline:hover {
+    opacity: 0.75;
 }
 
-.btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 30px rgba(56,189,248,.15);
-}
-
-.hero-visual {
-    position: relative;
-    padding: 25px;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    background: rgba(16,30,48,.65);
-}
-
-.hero-visual svg {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.visual-caption {
-    font-size: 10px;
-    color: var(--accent);
-    letter-spacing: 2px;
-    text-align: center;
-    margin-top: 15px;
-}
-
-.float {
-    animation: floating 6s ease-in-out infinite;
-}
-
-@keyframes floating {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-9px); }
-}
-
-/* ================= STATISTICS ================= */
-
-.stats {
-    padding: 0;
-    background: var(--surface);
+section {
+    padding: 80px 0;
     border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
 }
 
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4,1fr);
-}
-
-.stat {
-    text-align: center;
-    padding: 30px 15px;
-    border-right: 1px solid var(--border);
-}
-
-.stat:last-child {
-    border-right: none;
-}
-
-.stat h3 {
-    color: var(--accent);
-    font-size: 30px;
-}
-
-.stat p {
-    color: var(--muted);
-    font-size: 13px;
-}
-
-/* ================= SECTIONS ================= */
-
-.section-number {
-    color: var(--accent);
-    font-size: 12px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-}
-
-.section-title {
-    font-size: clamp(30px,4vw,43px);
+.section-heading {
+    font-size: clamp(30px, 4vw, 44px);
+    letter-spacing: -1.5px;
     line-height: 1.2;
-    letter-spacing: -1px;
-    margin: 10px 0 18px;
+    margin-bottom: 20px;
 }
 
-.section-intro {
+.section-description {
+    max-width: 850px;
     color: var(--muted);
-    max-width: 780px;
     margin-bottom: 35px;
-}
-
-.section-alt {
-    background: #0a1626;
 }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 22px;
-}
-
-.grid-three {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 22px;
 }
 
 .card {
-    padding: 28px;
-    border-radius: 13px;
+    background: white;
     border: 1px solid var(--border);
-    background: var(--surface);
-    transition: .3s;
+    border-radius: 9px;
+    overflow: hidden;
 }
 
-.card:hover {
-    border-color: var(--accent);
-    transform: translateY(-4px);
+.card-content {
+    padding: 25px;
 }
 
 .card h3 {
@@ -354,1220 +193,1073 @@ nav {
     margin-bottom: 12px;
 }
 
-.card h4 {
-    color: var(--accent);
-    margin: 16px 0 7px;
+.card p {
     font-size: 14px;
-}
-
-.card p,
-.card li {
     color: var(--muted);
-    font-size: 14px;
+    margin-bottom: 14px;
 }
 
 .card ul {
     padding-left: 19px;
-}
-
-.card li {
-    margin-bottom: 9px;
+    font-size: 14px;
+    color: var(--muted);
 }
 
 .tag {
     display: inline-block;
-    border: 1px solid #20516b;
-    background: #102b40;
-    color: #7dd3fc;
-    border-radius: 5px;
-    font-size: 11px;
-    padding: 4px 10px;
-    margin-bottom: 13px;
-}
-
-.tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 20px;
-}
-
-.tags span {
-    background: var(--surface2);
     border: 1px solid var(--border);
-    color: #cbd5e1;
-    padding: 5px 12px;
-    font-size: 12px;
-    border-radius: 20px;
+    padding: 5px 11px;
+    margin: 4px 3px 4px 0;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
 }
 
-details {
-    border-top: 1px solid var(--border);
-    padding-top: 14px;
-    margin-top: 16px;
+.media {
+    width: 100%;
+    min-height: 180px;
+    aspect-ratio: 4 / 3;
+    background: var(--light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
 }
 
-summary {
-    color: var(--accent);
+.media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.placeholder {
+    padding: 25px;
+    color: #777;
+    text-align: center;
     font-size: 13px;
-    font-weight: bold;
-    cursor: pointer;
 }
 
-details[open] summary {
-    margin-bottom: 13px;
+video {
+    width: 100%;
+    max-height: 400px;
+    background: #ededed;
+    display: block;
 }
 
-/* ================= EXPERIENCE TIMELINE ================= */
+.caption {
+    padding: 13px 18px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+    padding: 5px;
+}
+
+.project-gallery .media {
+    min-height: 100px;
+}
+
+.project-gallery img {
+    cursor: zoom-in;
+}
 
 .timeline {
-    border-left: 2px solid var(--border);
-    padding-left: 32px;
-    margin-left: 8px;
+    border-left: 2px solid #dddddd;
+    padding-left: 28px;
 }
 
 .timeline-item {
-    position: relative;
-    margin-bottom: 27px;
+    margin-bottom: 36px;
 }
 
-.timeline-item::before {
-    content: "";
-    position: absolute;
-    width: 14px;
-    height: 14px;
-    background: var(--accent);
-    border-radius: 50%;
-    left: -40px;
-    top: 32px;
-    box-shadow: 0 0 15px rgba(56,189,248,.5);
+.timeline-item h3 {
+    font-size: 22px;
 }
 
-.company {
-    color: var(--accent);
-    font-size: 16px;
-    margin-bottom: 12px;
-}
-
-/* ================= RESEARCH ================= */
-
-.research-number {
-    font-size: 36px;
-    font-weight: 800;
-    color: var(--accent);
-    margin-bottom: 12px;
-}
-
-.research-banner {
-    border: 1px solid #20516b;
-    background: linear-gradient(
-        135deg,#102b40,#101e30);
-    padding: 32px;
-    border-radius: 12px;
-    margin-top: 26px;
-}
-
-.research-banner h3 {
-    font-size: 24px;
-    margin-bottom: 10px;
-}
-
-.research-banner p {
+.timeline-item p {
     color: var(--muted);
 }
 
-/* ================= CONTACT ================= */
-
-.contact-box {
-    text-align: center;
-    padding: 65px 25px;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    background: radial-gradient(
-        ellipse at top,
-        #12324b,
-        #101e30 70%);
+.timeline-item ul {
+    padding-left: 20px;
+    margin-top: 12px;
 }
 
-.contact-box h2 {
-    font-size: clamp(30px,4vw,46px);
-    margin-bottom: 15px;
+.meta {
+    font-size: 13px;
+    color: #777;
+    margin: 7px 0;
 }
 
-.contact-box p {
-    max-width: 690px;
-    margin: auto;
+.notice {
+    background: var(--light);
+    border-left: 3px solid #171717;
+    padding: 20px;
+    font-size: 13px;
     color: var(--muted);
-}
-
-.contact-actions {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 15px;
     margin-top: 25px;
 }
 
+.subheading {
+    margin: 38px 0 20px;
+    font-size: 23px;
+}
+
 footer {
-    padding: 28px 0;
     border-top: 1px solid var(--border);
     text-align: center;
-    font-size: 12px;
-    color: var(--muted);
+    padding: 45px 20px;
+    font-size: 13px;
+    color: #777;
 }
 
-#backTop {
-    position: fixed;
-    bottom: 22px;
-    right: 22px;
-    background: var(--accent);
-    color: var(--bg);
-    border: 0;
-    border-radius: 8px;
-    width: 42px;
-    height: 42px;
-    font-size: 20px;
+#lightbox {
     display: none;
-    z-index: 90;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
 }
 
-/* ================= RESPONSIVE DESIGN ================= */
+#lightbox img {
+    max-width: 95%;
+    max-height: 90vh;
+    object-fit: contain;
+}
 
-@media(max-width: 900px) {
-    .hero-grid {
-        grid-template-columns: 1fr;
-    }
+#lightbox button {
+    position: absolute;
+    right: 25px;
+    top: 20px;
+    color: white;
+    background: transparent;
+    border: 0;
+    font-size: 40px;
+    cursor: pointer;
+}
 
-    .hero-visual {
-        max-width: 480px;
-    }
-
-    .grid-three {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .menu-toggle {
-        display: block;
+@media(max-width: 700px) {
+    .nav-inner {
+        padding: 14px 5%;
     }
 
     .nav-links {
-        display: none;
-        position: absolute;
-        top: 75px;
-        left: 0;
-        right: 0;
-        padding: 25px;
-        background: var(--surface);
-        flex-direction: column;
-        align-items: flex-start;
-        border-bottom: 1px solid var(--border);
-    }
-
-    .nav-links.open {
-        display: flex;
-    }
-}
-
-@media(max-width: 600px) {
-    section {
-        padding: 55px 0;
-    }
-
-    .hero h1 {
-        letter-spacing: -1.5px;
-    }
-
-    .hero h2 {
-        font-size: 18px;
-    }
-
-    .hero-grid {
-        gap: 30px;
-    }
-
-    .grid,
-    .grid-three {
-        grid-template-columns: 1fr;
-    }
-
-    .stats-grid {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-    .stat {
-        border-bottom: 1px solid var(--border);
-    }
-
-    .card {
-        padding: 22px;
-    }
-
-    .timeline {
-        padding-left: 20px;
-    }
-
-    .timeline-item::before {
-        left: -28px;
-    }
-}
-
-@media(prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-}
-
-@media print {
-    header, .hero-visual, .hero-actions,
-    .contact-actions, #backTop {
-        display: none;
-    }
-
-    body, .card, section, .hero,
-    .section-alt, .contact-box {
-        background: white !important;
-        color: black !important;
-    }
-
-    p, li, h3, h4, .section-intro {
-        color: black !important;
-    }
-
-    section {
-        padding: 20px 0;
+        gap: 12px;
+        font-size: 11px;
     }
 
     .hero {
         min-height: auto;
+        padding: 65px 0;
     }
 
-    .hero-grid {
-        display: block;
+    .hero h1 {
+        letter-spacing: -2px;
     }
 
-    .card {
-        break-inside: avoid;
+    section {
+        padding: 55px 0;
     }
 }
-
 </style>
 </head>
 
 <body>
 
-<!-- ================= NAVIGATION ================= -->
+<nav>
+    <div class="nav-inner">
+        <a href="#home" class="logo">MIH.</a>
 
-<header>
-<nav class="container">
-
-<a href="#home" class="logo">MIH<span>.</span></a>
-
-<button class="menu-toggle" id="menuToggle"
-aria-label="Toggle navigation"
-aria-expanded="false">Menu</button>
-
-<ul class="nav-links" id="navLinks">
-    <li><a href="#home">Home</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#research">Research</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#contact">Contact</a></li>
-</ul>
-
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#site">Site Gallery</a>
+            <a href="#research">Research</a>
+            <a href="#leadership">Leadership</a>
+            <a href="#skills">Skills</a>
+        </div>
+    </div>
 </nav>
+
+<main class="container">
+
+<!-- HOME -->
+
+<header class="hero" id="home">
+
+    <div class="eyebrow">
+        Engineering / Research / Innovation
+    </div>
+
+    <h1>Mohammad<br>Imtiyaz Haneef.</h1>
+
+    <h2>Civil Engineering & Construction Management</h2>
+
+    <p>
+        UK-educated construction management professional
+        with a civil engineering background, practical
+        construction experience and an interest in
+        interdisciplinary research, technological
+        innovation and sustainable engineering solutions.
+    </p>
+
+    <div class="buttons">
+        <a href="#projects" class="button">
+            Explore My Portfolio
+        </a>
+
+        <a href="#research" class="button-outline">
+            Academic Research
+        </a>
+
+        <a href="#experience" class="button-outline">
+            Professional Experience
+        </a>
+    </div>
+
 </header>
 
-<main>
-
-<!-- ================= HERO ================= -->
-
-<section class="hero" id="home">
-<div class="container hero-grid">
-
-<div>
-<p class="eyebrow">
-Engineering / Research / Innovation
-</p>
-
-<h1>
-Mohammad Imtiyaz
-<span>Haneef.</span>
-</h1>
-
-<h2>
-Civil Engineering &amp; Construction Management
-</h2>
-
-<p>
-UK-educated construction management professional
-with a civil engineering background, practical
-construction experience and an interest in
-interdisciplinary research, technological innovation
-and sustainable engineering solutions.
-</p>
-
-<div class="hero-actions">
-<a class="btn btn-primary" href="#research">
-Explore My Research
-</a>
-
-<a class="btn btn-outline" href="#experience">
-Professional Experience
-</a>
-
-<a class="btn btn-outline" href="#contact">
-Get in Touch
-</a>
-</div>
-
-</div>
-
-<div class="hero-visual float">
-
-<svg viewBox="0 0 440 390"
-xmlns="http://www.w3.org/2000/svg"
-role="img"
-aria-label="Conceptual architectural wireframe">
-
-<g stroke="#23445e" stroke-width="1">
-<path d="M20 300 L220 390 L420 300"/>
-<path d="M20 270 L220 360 L420 270"/>
-<path d="M20 240 L220 330 L420 240"/>
-<path d="M20 210 L220 300 L420 210"/>
-<path d="M60 225 L60 318"/>
-<path d="M100 243 L100 336"/>
-<path d="M140 261 L140 354"/>
-<path d="M180 279 L180 372"/>
-<path d="M260 279 L260 372"/>
-<path d="M300 261 L300 354"/>
-<path d="M340 243 L340 336"/>
-<path d="M380 225 L380 318"/>
-</g>
-
-<g fill="#0e2940" stroke="#38bdf8"
-stroke-width="1.5">
-
-<path d="M85 105 L220 45 L355 105
-L220 165 Z"/>
-
-<path d="M85 105 L220 165 L220 325
-L85 265 Z"/>
-
-<path d="M220 165 L355 105 L355 265
-L220 325 Z"/>
-
-</g>
-
-<g fill="none" stroke="#38bdf8"
-stroke-width="1" opacity=".8">
-
-<path d="M85 145 L220 205 L355 145"/>
-<path d="M85 185 L220 245 L355 185"/>
-<path d="M85 225 L220 285 L355 225"/>
-
-<path d="M118 120 L118 280"/>
-<path d="M152 135 L152 295"/>
-<path d="M186 150 L186 310"/>
-
-<path d="M254 150 L254 310"/>
-<path d="M288 135 L288 295"/>
-<path d="M322 120 L322 280"/>
-
-<path d="M118 90 L254 150"/>
-<path d="M152 75 L288 135"/>
-<path d="M186 60 L322 120"/>
-<path d="M118 120 L254 60"/>
-<path d="M152 135 L288 75"/>
-<path d="M186 150 L322 90"/>
-
-</g>
-
-<g fill="#7dd3fc">
-<circle cx="85" cy="105" r="4"/>
-<circle cx="220" cy="45" r="4"/>
-<circle cx="355" cy="105" r="4"/>
-<circle cx="220" cy="165" r="4"/>
-<circle cx="220" cy="325" r="4"/>
-</g>
-
-<g fill="#7dd3fc" font-size="10"
-font-family="monospace">
-<text x="20" y="30">DIGITAL BUILT ENVIRONMENT</text>
-<text x="20" y="45">CONCEPTUAL MODEL // 01</text>
-<text x="20" y="365">X / Y / Z</text>
-</g>
-
-</svg>
-
-<p class="visual-caption">
-Engineering the Future
-</p>
-
-</div>
-
-</div>
-</section>
-
-<!-- ================= QUALIFICATION STRIP ================= -->
-
-<div class="stats">
-<div class="container stats-grid">
-
-<div class="stat">
-<h3>MSc</h3>
-<p>Construction Management</p>
-</div>
-
-<div class="stat">
-<h3>Merit</h3>
-<p>University of Salford, UK</p>
-</div>
-
-<div class="stat">
-<h3>BE</h3>
-<p>Civil Engineering</p>
-</div>
-
-<div class="stat">
-<h3>First Class</h3>
-<p>SIMATS, India</p>
-</div>
-
-</div>
-</div>
-
-<!-- ================= ABOUT ================= -->
+<!-- ABOUT -->
 
 <section id="about">
-<div class="container">
 
-<p class="section-number">01 / Introduction</p>
+    <div class="eyebrow">01 / Profile</div>
 
-<h2 class="section-title">About Me</h2>
+    <h2 class="section-heading">About Me</h2>
 
-<p class="section-intro">
-Connecting engineering practice, construction
-management and academic research.
-</p>
+    <p>
+        I hold an MSc in Construction Management from
+        the University of Salford, United Kingdom,
+        and a Bachelor of Engineering in Civil Engineering
+        from Saveetha Institute of Medical and Technical
+        Sciences, India.
+    </p>
 
-<div class="grid">
+    <br>
 
-<div class="card">
-<h3>Professional Background</h3>
+    <p>
+        My professional and academic interests span
+        construction management, building information
+        modelling, sustainable infrastructure, advanced
+        construction materials, digital technologies,
+        project planning and interdisciplinary engineering
+        research.
+    </p>
 
-<p>
-I hold a Master of Science in Construction
-Management from the University of Salford,
-United Kingdom, and a Bachelor of Engineering
-in Civil Engineering from Saveetha Institute
-of Medical and Technical Sciences.
-</p>
+    <br>
 
-<p style="margin-top:15px">
-My professional experience includes residential
-construction, structural coordination, site supervision,
-quality control, construction planning, renovation,
-interior fit-out and multidisciplinary coordination.
-</p>
-</div>
+    <p>
+        I am interested in international engineering
+        opportunities, doctoral research and collaborative
+        projects addressing challenges in the built
+        environment and emerging technologies.
+    </p>
 
-<div class="card">
-<h3>Academic &amp; Research Ambition</h3>
-
-<p>
-My academic interests extend beyond conventional
-construction management. I am interested in exploring
-research across engineering, digital technologies,
-sustainability, materials, environmental innovation
-and other interdisciplinary areas.
-</p>
-
-<p style="margin-top:15px">
-I am open to joining established research teams
-and advertised doctoral projects, developing new
-technical and research capabilities under experienced
-academic supervision.
-</p>
-</div>
-
-</div>
-</div>
 </section>
 
-<!-- ================= EDUCATION ================= -->
+<!-- EDUCATION -->
 
-<section id="education" class="section-alt">
-<div class="container">
+<section id="education">
 
-<p class="section-number">02 / Academic Background</p>
+    <div class="eyebrow">02 / Qualifications</div>
 
-<h2 class="section-title">
-Education &amp; Qualifications
-</h2>
+    <h2 class="section-heading">Education</h2>
 
-<p class="section-intro">
-A combination of British postgraduate education
-and undergraduate civil engineering training.
-</p>
+    <div class="grid">
 
-<div class="grid">
+        <article class="card">
+            <div class="card-content">
 
-<article class="card">
+                <div class="eyebrow">United Kingdom</div>
 
-<span class="tag">United Kingdom</span>
+                <h3>MSc Construction Management</h3>
 
-<h3>MSc Construction Management</h3>
+                <strong>University of Salford</strong>
 
-<p class="company">
-University of Salford, Manchester
-</p>
+                <p>Degree classification: Merit</p>
 
-<p><strong>Classification: Merit</strong></p>
+                <ul>
+                    <li>Construction procurement</li>
+                    <li>Project planning and scheduling</li>
+                    <li>Value and risk management</li>
+                    <li>Integrated design and delivery</li>
+                    <li>Building information modelling</li>
+                    <li>Off-site construction strategies</li>
+                    <li>Research methodology</li>
+                </ul>
 
-<h4>Construction Planning and Project Control</h4>
-<p>
-Developed construction programmes, activity-on-node
-networks, sequencing and project delivery strategies
-to understand project duration and construction
-coordination.
-</p>
+                <h4 style="margin-top:20px">
+                    Master's Research
+                </h4>
 
-<h4>Off-Site Construction</h4>
-<p>
-Evaluated off-site construction and prefabrication
-strategies through an academic project relating to
-the Green Park Housing Estate in London.
-</p>
+                <p>
+                    The Formation of Shared Digital
+                    Practices Across Organisational
+                    Boundaries in Construction Projects.
+                </p>
 
-<h4>Procurement and Contract Strategy</h4>
-<p>
-Examined procurement methods, contractual
-relationships, stakeholder responsibilities,
-risk allocation and project delivery approaches.
-</p>
+            </div>
+        </article>
 
-<details>
-<summary>Explore additional MSc coursework</summary>
+        <article class="card">
+            <div class="card-content">
 
-<h4>Value and Risk Management</h4>
-<p>
-Analysed the Scottish Parliament construction
-project at Holyrood, examining project risks,
-stakeholder complexity, cost escalation and
-value management.
-</p>
+                <div class="eyebrow">India</div>
 
-<h4>Integrated Design and Digital Construction</h4>
-<p>
-Explored multidisciplinary collaboration,
-digital information exchange, BIM implementation
-and integrated construction delivery.
-</p>
+                <h3>BE Civil Engineering</h3>
 
-<h4>Master's Research</h4>
-<p>
-Investigated shared digital practices across
-organisational boundaries, with emphasis on BIM,
-collaboration and information management.
-</p>
+                <strong>
+                    Saveetha Institute of Medical and
+                    Technical Sciences (SIMATS)
+                </strong>
 
-</details>
+                <p>Degree classification: First Class</p>
 
-</article>
+                <ul>
+                    <li>Structural engineering</li>
+                    <li>Concrete technology</li>
+                    <li>Construction materials</li>
+                    <li>Geotechnical engineering</li>
+                    <li>Surveying and field measurements</li>
+                    <li>Engineering geology</li>
+                    <li>Experimental concrete research</li>
+                </ul>
 
-<article class="card">
+                <h4 style="margin-top:20px">
+                    Undergraduate Research
+                </h4>
 
-<span class="tag">India</span>
+                <p>
+                    Comparative experimental investigation
+                    of fibre-reinforced self-compacting
+                    concrete and conventional
+                    self-compacting concrete.
+                </p>
 
-<h3>BE Civil Engineering</h3>
+            </div>
+        </article>
 
-<p class="company">
-Saveetha Institute of Medical and
-Technical Sciences (SIMATS)
-</p>
+    </div>
 
-<p><strong>Classification: First Class</strong></p>
-
-<h4>Construction Materials Research</h4>
-<p>
-Investigated fibre-reinforced self-compacting
-concrete, considering the application of glass,
-steel and polymer fibres in concrete.
-</p>
-
-<h4>Surveying Laboratory</h4>
-<p>
-Developed knowledge of dumpy levels, theodolites,
-surveying equipment, elevation measurements
-and dimensional verification.
-</p>
-
-<h4>Engineering Geology</h4>
-<p>
-Studied geological materials, rock identification
-and soil characteristics relevant to civil
-engineering and foundation construction.
-</p>
-
-<details>
-<summary>Explore additional BE experience</summary>
-
-<h4>Structural Engineering</h4>
-<p>
-Academic knowledge of reinforced concrete,
-construction materials, structural behaviour
-and civil engineering principles.
-</p>
-
-<h4>Leadership and Organisation</h4>
-<p>
-Served as a cultural team captain, coordinating
-approximately 3,000 students and contributing
-to a first-place team achievement.
-</p>
-
-</details>
-
-</article>
-
-</div>
-</div>
 </section>
 
-<!-- ================= EXPERIENCE ================= -->
+<!-- PROFESSIONAL EXPERIENCE -->
 
 <section id="experience">
-<div class="container">
 
-<p class="section-number">03 / Industry Experience</p>
+    <div class="eyebrow">03 / Industry Experience</div>
 
-<h2 class="section-title">Professional Experience</h2>
+    <h2 class="section-heading">
+        Professional Experience
+    </h2>
 
-<p class="section-intro">
-Practical exposure to building construction,
-engineering coordination and architectural execution.
-</p>
+    <div class="timeline">
 
-<div class="timeline">
+        <div class="timeline-item">
 
-<article class="timeline-item card">
+            <h3>Site Engineer</h3>
 
-<span class="tag">Residential Construction</span>
+            <strong>BDX Smart Homes Pvt. Ltd.</strong>
 
-<h3>Site Engineer</h3>
+            <div class="meta">
+                Chennai, India | 2026
+            </div>
 
-<p class="company">
-BDX Smart Homes Pvt. Ltd. | Chennai, India
-</p>
+            <p>
+                Residential construction, gated-community
+                villas, duplex houses and multi-storey
+                residential development.
+            </p>
 
-<p>
-Projects involving G+5 residential buildings,
-gated community developments and duplex villas.
-</p>
+            <ul>
+                <li>Site supervision and progress monitoring.</li>
+                <li>Architectural and structural drawing interpretation.</li>
+                <li>RCC, beam, column and slab work coordination.</li>
+                <li>Reinforcement and formwork inspection support.</li>
+                <li>Brickwork, plastering and waterproofing coordination.</li>
+                <li>Site measurements and quantity assessment.</li>
+                <li>Coordination with engineers and subcontractors.</li>
+                <li>Digital documentation using Zoho.</li>
+                <li>Exposure to BIM and architectural visualisation workflows.</li>
+            </ul>
 
-<ul style="margin-top:15px">
+        </div>
 
-<li>
-<strong>Construction Supervision:</strong>
-Monitored civil works including reinforcement,
-concreting, masonry, waterproofing and finishes.
-</li>
+        <div class="timeline-item">
 
-<li>
-<strong>Structural Coordination:</strong>
-Worked under structural engineering guidance
-to monitor columns, beams, slabs, lintels and
-reinforcement arrangements.
-</li>
+            <h3>Construction & Interior Fit-out Experience</h3>
 
-<li>
-<strong>Technical Drawings:</strong>
-Interpreted architectural, structural and GFC
-drawings to support dimensional verification,
-grid alignment and site execution.
-</li>
+            <strong>Nexa Real</strong>
 
-<li>
-<strong>Quality Control:</strong>
-Monitored material quality, workmanship,
-formwork removal, concrete curing and
-construction deviations.
-</li>
+            <div class="meta">India</div>
 
-<li>
-<strong>Construction Planning:</strong>
-Supported sequencing, material readiness,
-subcontractor coordination and progress monitoring.
-</li>
+            <p>
+                Residential renovation, interior finishing
+                and architectural coordination.
+            </p>
 
-<li>
-<strong>Quantity Estimation:</strong>
-Undertook site measurements and material
-requirement assessments.
-</li>
+            <ul>
+                <li>Coordination of G+3 residential renovation works.</li>
+                <li>Architectural design interpretation.</li>
+                <li>Space allocation and interior layout coordination.</li>
+                <li>Cabinetry and furniture installation.</li>
+                <li>Poly marble sheet wall finishes.</li>
+                <li>Termite-prevention treatments.</li>
+                <li>Material and finishing-work coordination.</li>
+            </ul>
 
-<li>
-<strong>Digital Documentation:</strong>
-Maintained construction updates and project
-records using Zoho.
-</li>
+        </div>
 
-<li>
-<strong>Architectural Coordination:</strong>
-Reviewed visualisations and design information
-produced using Rhinoceros, Twinmotion and
-Unreal Engine within the project team.
-</li>
+    </div>
 
-</ul>
-
-</article>
-
-<article class="timeline-item card">
-
-<span class="tag">Renovation &amp; Fit-out</span>
-
-<h3>Site Engineering Experience</h3>
-
-<p class="company">
-Nexa Real | Chennai, India
-</p>
-
-<p>
-Residential renovation, G+3 building refurbishment
-and architectural interior fit-out.
-</p>
-
-<ul style="margin-top:15px">
-
-<li>
-Assisted in supervising civil renovation,
-interior finishing and refurbishment activities.
-</li>
-
-<li>
-Coordinated with architects to understand
-design intent, spatial arrangements and
-functional layouts.
-</li>
-
-<li>
-Supported quantity estimation, material
-procurement and workmanship inspections.
-</li>
-
-<li>
-Monitored termite-prevention treatments,
-poly marble sheet wall finishes, cabinetry
-and architectural installations.
-</li>
-
-<li>
-Supported subcontractor coordination,
-progress monitoring and construction documentation.
-</li>
-
-</ul>
-
-</article>
-
-</div>
-</div>
 </section>
 
-<!-- ================= RESEARCH ================= -->
-
-<section id="research" class="section-alt">
-<div class="container">
-
-<p class="section-number">04 / Research Portfolio</p>
-
-<h2 class="section-title">
-Research &amp; Innovation
-</h2>
-
-<p class="section-intro">
-Exploring opportunities where engineering,
-research and emerging technologies can address
-real-world challenges.
-</p>
-
-<div class="grid">
-
-<article class="card">
-
-<div class="research-number">01</div>
-
-<span class="tag">Postgraduate Research</span>
-
-<h3>
-Shared Digital Practices Across
-Organisational Boundaries
-</h3>
-
-<p>
-Research exploring how construction project
-participants develop shared digital practices
-across organisational boundaries.
-</p>
-
-<h4>Research Focus</h4>
-
-<ul>
-<li>Building Information Modelling</li>
-<li>Digital transformation</li>
-<li>Inter-organisational collaboration</li>
-<li>Information sharing and coordination</li>
-<li>Qualitative research methodology</li>
-</ul>
-
-</article>
-
-<article class="card">
-
-<div class="research-number">02</div>
-
-<span class="tag">Undergraduate Research</span>
-
-<h3>
-Fibre-Reinforced Self-Compacting Concrete
-</h3>
-
-<p>
-Investigation of fibre applications in
-self-compacting concrete, examining construction
-material behaviour and engineering applications.
-</p>
-
-<h4>Research Focus</h4>
-
-<ul>
-<li>Advanced construction materials</li>
-<li>Glass, steel and polymer fibres</li>
-<li>Concrete performance</li>
-<li>Material innovation</li>
-<li>Construction applications</li>
-</ul>
-
-</article>
-
-</div>
-
-<div class="research-banner">
-
-<h3>Open to Fully Funded Doctoral Opportunities</h3>
-
-<p>
-I welcome opportunities to contribute to
-supervisor-led and interdisciplinary research
-projects. My interests are not restricted to
-construction management, and I am open to
-developing expertise in new research areas.
-</p>
-
-<div class="tags">
-<span>Engineering Innovation</span>
-<span>Environmental Engineering</span>
-<span>Sustainable Technologies</span>
-<span>Digital Transformation</span>
-<span>Materials Research</span>
-<span>Infrastructure Resilience</span>
-<span>Interdisciplinary Research</span>
-</div>
-
-</div>
-
-</div>
-</section>
-
-<!-- ================= PROJECTS ================= -->
+<!-- FEATURED PORTFOLIO -->
 
 <section id="projects">
-<div class="container">
 
-<p class="section-number">05 / Selected Work</p>
+    <div class="eyebrow">04 / Featured Portfolio</div>
 
-<h2 class="section-title">
-Engineering &amp; Academic Projects
-</h2>
+    <h2 class="section-heading">
+        Engineering & Innovation Projects
+    </h2>
 
-<p class="section-intro">
-Selected academic case studies, professional
-project experience and technical interests.
-</p>
+    <p class="section-description">
+        Self-initiated technical concept studies exploring
+        advanced construction technologies, sustainable
+        refurbishment and future infrastructure systems.
+    </p>
 
-<div class="grid-three">
+    <div id="featured-projects" class="grid"></div>
 
-<article class="card">
-<span class="tag">Academic Case Study</span>
-<h3>Green Park Housing Estate</h3>
-<p>
-Construction planning, activity sequencing
-and off-site construction strategies for a
-housing development case study in London.
-</p>
-</article>
+    <div class="notice">
+        These projects are conceptual technical portfolio
+        studies, not completed commercial construction
+        projects or live client commissions.
+    </div>
 
-<article class="card">
-<span class="tag">Academic Case Study</span>
-<h3>Scottish Parliament</h3>
-<p>
-Value and risk management analysis of the
-Holyrood construction project, examining
-project delivery challenges.
-</p>
-</article>
-
-<article class="card">
-<span class="tag">Academic Research</span>
-<h3>Digital Construction &amp; BIM</h3>
-<p>
-Research into digital collaboration,
-information sharing and organisational
-practices within construction projects.
-</p>
-</article>
-
-<article class="card">
-<span class="tag">Professional Experience</span>
-<h3>Residential Construction</h3>
-<p>
-Site supervision and engineering
-coordination across residential buildings,
-gated communities and duplex villas.
-</p>
-</article>
-
-<article class="card">
-<span class="tag">Professional Experience</span>
-<h3>Renovation &amp; Architectural Fit-out</h3>
-<p>
-Architectural coordination, renovation,
-interior finishes and material application.
-</p>
-</article>
-
-<article class="card">
-<span class="tag">Technical Presentation</span>
-<h3>3D Concrete Printing &amp; BIM</h3>
-<p>
-Guest lecture presentation material exploring
-additive manufacturing, digital construction,
-BIM workflows and future construction methods.
-</p>
-</article>
-
-</div>
-</div>
 </section>
 
-<!-- ================= SKILLS ================= -->
+<!-- SITE PHOTOS -->
 
-<section id="skills" class="section-alt">
-<div class="container">
+<section id="site">
 
-<p class="section-number">06 / Technical Capabilities</p>
+    <div class="eyebrow">05 / Field Experience</div>
 
-<h2 class="section-title">
-Skills &amp; Digital Technologies
-</h2>
+    <h2 class="section-heading">
+        Construction Site Gallery
+    </h2>
 
-<div class="grid-three">
+    <p class="section-description">
+        Photographic documentation of residential
+        construction activities, structural works,
+        material management and site coordination.
+    </p>
 
-<div class="card">
-<h3>Construction Engineering</h3>
-<div class="tags">
-<span>Site Supervision</span>
-<span>RCC Works</span>
-<span>Quality Control</span>
-<span>Waterproofing</span>
-<span>Quantity Take-off</span>
-<span>BOQ Support</span>
-<span>Drawing Interpretation</span>
-</div>
-</div>
+    <div id="site-photos" class="grid"></div>
 
-<div class="card">
-<h3>Planning &amp; Management</h3>
-<div class="tags">
-<span>Microsoft Project</span>
-<span>Primavera P6</span>
-<span>Construction Sequencing</span>
-<span>Risk Management</span>
-<span>Procurement</span>
-<span>Project Coordination</span>
-</div>
-</div>
+    <h3 class="subheading">
+        Construction Site Videos
+    </h3>
 
-<div class="card">
-<h3>Drawing &amp; BIM Review</h3>
-<div class="tags">
-<span>AutoCAD</span>
-<span>Autodesk Revit</span>
-<span>Navisworks</span>
-<span>SketchUp</span>
-<span>BIM Coordination</span>
-</div>
-</div>
+    <div id="site-videos" class="grid"></div>
 
-<div class="card">
-<h3>Design Visualisation Exposure</h3>
-<div class="tags">
-<span>Rhinoceros</span>
-<span>Unreal Engine</span>
-<span>Twinmotion</span>
-<span>Architectural Review</span>
-<span>3D Design Coordination</span>
-</div>
-</div>
-
-<div class="card">
-<h3>Documentation &amp; Research</h3>
-<div class="tags">
-<span>Zoho</span>
-<span>Microsoft Excel</span>
-<span>Microsoft Word</span>
-<span>PowerPoint</span>
-<span>IBM SPSS</span>
-<span>Literature Review</span>
-</div>
-</div>
-
-<div class="card">
-<h3>Language Skills</h3>
-<h4>English</h4>
-<p>Near-native fluency</p>
-<h4>Hindi</h4>
-<p>Fluent</p>
-<h4>Tamil</h4>
-<p>Fluent</p>
-</div>
-
-</div>
-</div>
 </section>
 
-<!-- ================= CONTACT ================= -->
+<!-- TECHNICAL DRAWINGS -->
+
+<section id="drawings">
+
+    <div class="eyebrow">06 / Technical Documentation</div>
+
+    <h2 class="section-heading">
+        Engineering Drawing Interpretation
+    </h2>
+
+    <p class="section-description">
+        Selected examples of architectural, structural
+        and building-services documentation associated
+        with residential construction activities.
+    </p>
+
+    <div id="drawing-list" class="grid"></div>
+
+    <div class="notice">
+        Drawings are presented as examples of technical
+        interpretation and construction coordination.
+        Original design ownership remains with the
+        respective architects, engineers and consultants.
+        Only authorised documents should be uploaded.
+    </div>
+
+</section>
+
+<!-- RESEARCH -->
+
+<section id="research">
+
+    <div class="eyebrow">07 / Academic Research</div>
+
+    <h2 class="section-heading">
+        Research & Experimental Studies
+    </h2>
+
+    <article class="card">
+
+        <div class="card-content">
+
+            <div class="eyebrow">Postgraduate Research</div>
+
+            <h3>
+                Shared Digital Practices Across
+                Organisational Boundaries
+                in Construction Projects
+            </h3>
+
+            <p>University of Salford, United Kingdom</p>
+
+            <p>
+                Investigation of digital collaboration
+                and shared working practices across
+                organisational boundaries within
+                construction project environments.
+            </p>
+
+            <span class="tag">BIM</span>
+            <span class="tag">Digital Construction</span>
+            <span class="tag">Collaboration</span>
+            <span class="tag">Construction Management</span>
+
+        </div>
+
+    </article>
+
+    <h3 class="subheading">
+        Undergraduate Concrete Research
+    </h3>
+
+    <p class="section-description">
+        Experimental research investigating the flexural
+        behaviour of conventional and fibre-reinforced
+        self-compacting concrete under the academic
+        guidance of Dr. T. S. Lakshmi at SIMATS.
+    </p>
+
+    <div id="research-projects" class="grid"></div>
+
+    <div class="notice">
+        Undergraduate research manuscripts.
+        Publication status and numerical findings
+        are subject to verification.
+    </div>
+
+</section>
+
+<!-- LEADERSHIP -->
+
+<section id="leadership">
+
+    <div class="eyebrow">08 / Leadership & Community</div>
+
+    <h2 class="section-heading">
+        Leadership & Student Engagement
+    </h2>
+
+    <article class="card">
+
+        <div class="card-content">
+
+            <h3>Salford Indian Society</h3>
+
+            <strong>
+                University of Salford Students' Union
+            </strong>
+
+            <p>United Kingdom</p>
+
+            <p>
+                Active involvement in student leadership,
+                cultural engagement and international
+                student community development during
+                postgraduate studies.
+            </p>
+
+            <ul>
+                <li>Organised Onam and other Indian cultural festivals.</li>
+                <li>Coordinated singing, dancing and recreational activities.</li>
+                <li>Supported student engagement and cultural inclusion.</li>
+                <li>Guided students in finding accommodation and part-time work.</li>
+                <li>Contributed to teamwork and community development.</li>
+            </ul>
+
+        </div>
+
+    </article>
+
+    <br>
+
+    <div id="society-photos" class="grid"></div>
+
+    <h3 class="subheading">
+        Undergraduate Leadership — SIMATS
+    </h3>
+
+    <div class="grid">
+
+        <article class="card">
+            <div class="card-content">
+                <h3>2018 — Magnesitia</h3>
+                <p>First-place achievement.</p>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-content">
+                <h3>2019 — Krypotonite</h3>
+                <p>
+                    Team Aegon — first place in
+                    singing, badminton and cricket.
+                </p>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-content">
+                <h3>2020 — Rudhras</h3>
+                <p>
+                    Vice-Captain, Team Mavericks.
+                    Second-place achievement.
+                </p>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-content">
+                <h3>2022 — SIMAM</h3>
+                <p>
+                    Captain, Team Dheeras.
+                    Coordinated a student team of
+                    approximately 3,000 participants.
+                    First-place team achievement.
+                </p>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <div class="eyebrow">09 / Technical Competencies</div>
+
+    <h2 class="section-heading">
+        Skills & Technologies
+    </h2>
+
+    <div class="grid">
+
+        <article class="card">
+            <div class="card-content">
+                <h3>Construction Management</h3>
+                <span class="tag">Site Supervision</span>
+                <span class="tag">Project Coordination</span>
+                <span class="tag">Quantity Assessment</span>
+                <span class="tag">Quality Control</span>
+                <span class="tag">Risk Management</span>
+                <span class="tag">Procurement</span>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-content">
+                <h3>Planning & Documentation</h3>
+                <span class="tag">Microsoft Project</span>
+                <span class="tag">Primavera P6</span>
+                <span class="tag">Microsoft Excel</span>
+                <span class="tag">Microsoft Office</span>
+                <span class="tag">Zoho</span>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-content">
+                <h3>Digital Construction</h3>
+                <p>
+                    Drawing interpretation, model review
+                    and exposure to visualisation workflows.
+                </p>
+                <span class="tag">AutoCAD</span>
+                <span class="tag">Revit</span>
+                <span class="tag">Navisworks</span>
+                <span class="tag">SketchUp</span>
+                <span class="tag">Rhinoceros</span>
+                <span class="tag">Unreal Engine</span>
+                <span class="tag">Twinmotion</span>
+            </div>
+        </article>
+
+        <article class="card">
+            <div class="card-content">
+                <h3>Research & Analysis</h3>
+                <span class="tag">IBM SPSS</span>
+                <span class="tag">Literature Review</span>
+                <span class="tag">Research Methodology</span>
+                <span class="tag">Experimental Research</span>
+                <span class="tag">Technical Reporting</span>
+                <span class="tag">Qualitative Research</span>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
 
 <section id="contact">
-<div class="container">
 
-<div class="contact-box">
+    <div class="eyebrow">10 / Opportunities</div>
 
-<p class="eyebrow">
-International Opportunities
-</p>
+    <h2 class="section-heading">
+        Research & Professional Collaboration
+    </h2>
 
-<h2>Let's Work Together.</h2>
+    <p class="section-description">
+        Open to international construction management
+        opportunities, funded doctoral research,
+        interdisciplinary engineering projects and
+        professional collaboration.
+    </p>
 
-<p>
-Open to international engineering opportunities,
-fully funded PhD positions, academic collaboration
-and interdisciplinary research projects.
-</p>
+    <!-- Paste your LinkedIn profile URL below -->
+    <!--
+    <a class="button"
+       href="YOUR_LINKEDIN_URL"
+       target="_blank"
+       rel="noopener">
+       Connect on LinkedIn
+    </a>
+    -->
 
-<p style="margin-top:20px">
-Based in India · Open to international relocation
-</p>
-
-<div class="contact-actions">
-
-<a class="btn btn-primary"
-href="mailto:imtiyazyaz3@gmail.com">
-Email Me
-</a>
-
-<a class="btn btn-outline"
-href="https://www.linkedin.com/in/mohammad-imtiyaz-haneef-4bab1032a"
-target="_blank" rel="noopener noreferrer">
-LinkedIn
-</a>
-
-<button class="btn btn-outline"
-onclick="window.print()">
-Print Portfolio
-</button>
-
-</div>
-
-</div>
-</div>
 </section>
 
 </main>
 
-<!-- ================= FOOTER ================= -->
-
 <footer>
-<div class="container">
-
-<p>
-&copy; <span id="year">2026</span>
-Mohammad Imtiyaz Haneef.
-</p>
-
-<p>
-Engineering | Research | Innovation
-</p>
-
-</div>
+    <strong>Mohammad Imtiyaz Haneef</strong>
+    <br>
+    Civil Engineering | Construction Management |
+    Research & Innovation
+    <br><br>
+    &copy; 2026 Mohammad Imtiyaz Haneef
 </footer>
 
-<button id="backTop"
-aria-label="Back to top">
-&uarr;
-</button>
-
-<!-- ================= JAVASCRIPT ================= -->
+<div id="lightbox" onclick="closeImage()">
+    <button aria-label="Close image">&times;</button>
+    <img id="lightbox-image" alt="Expanded portfolio image">
+</div>
 
 <script>
 
-const menuToggle =
-    document.getElementById("menuToggle");
+/* =========================================
+   MEDIA FILES
+   Upload your photographs, PDFs and videos
+   into a folder named assets.
+   ========================================= */
 
-const navLinks =
-    document.getElementById("navLinks");
+const folder = "assets/";
 
-menuToggle.addEventListener("click", function () {
-    const open = navLinks.classList.toggle("open");
-    menuToggle.setAttribute("aria-expanded", open);
+/* IMAGE FUNCTIONS */
+
+function picture(filename, title) {
+    return `
+        <div class="media">
+            <img
+                src="${folder + filename}"
+                alt="${title}"
+                loading="lazy"
+                onclick="openImage(this.src)"
+                onerror="this.style.display='none';
+                this.nextElementSibling.style.display='block';"
+            >
+            <div class="placeholder" style="display:none">
+                ${title}<br>
+                Media to be uploaded
+            </div>
+        </div>
+    `;
+}
+
+function openImage(src) {
+    document.getElementById("lightbox-image").src = src;
+    document.getElementById("lightbox").style.display = "flex";
+}
+
+function closeImage() {
+    document.getElementById("lightbox").style.display = "none";
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") closeImage();
 });
 
-document.querySelectorAll(".nav-links a")
-.forEach(function(link) {
-    link.addEventListener("click", function() {
-        navLinks.classList.remove("open");
-        menuToggle.setAttribute(
-            "aria-expanded", "false"
-        );
-    });
-});
+/* FEATURED PROJECTS */
 
-const backTop =
-    document.getElementById("backTop");
+const projects = [
+    {
+        title: "LUNARIS-X",
+        subtitle: "Autonomous Lunar Construction",
+        description:
+            "Technical concept study exploring autonomous lunar infrastructure, robotic construction, in-situ resource utilisation and permanent human settlement.",
+        images: [
+            "lunar-1.jpg",
+            "lunar-2.jpg",
+            "lunar-3.jpg",
+            "lunar-4.jpg"
+        ],
+        pdf: "lunaris-x.pdf",
+        tags: ["Space Infrastructure", "Robotics", "ISRU"]
+    },
+    {
+        title: "Edinburgh Warehouse Retrofit",
+        subtitle: "Sustainable Commercial Refurbishment",
+        description:
+            "Conceptual refurbishment of a 450 square metre industrial warehouse into a flexible office and training facility, integrating BIM coordination, sustainability and project controls.",
+        images: [
+            "retrofit-1.jpg",
+            "retrofit-2.jpg",
+            "retrofit-3.jpg",
+            "retrofit-4.jpg"
+        ],
+        pdf: "edinburgh-retrofit.pdf",
+        tags: ["BIM", "Retrofit", "Sustainability"]
+    },
+    {
+        title: "3D Concrete Printing Smart Home",
+        subtitle: "Construction Management Feasibility",
+        description:
+            "A 1,200 square foot Manchester smart-home concept examining hybrid 3D concrete printed construction, sequencing, renewable energy and quality management.",
+        images: [
+            "smart-home-1.jpg",
+            "smart-home-2.jpg",
+            "smart-home-3.jpg",
+            "smart-home-4.jpg"
+        ],
+        pdf: "3dcp-smart-home.pdf",
+        tags: ["3D Printing", "Smart Homes", "Digital Fabrication"]
+    }
+];
 
-window.addEventListener("scroll", function () {
-    backTop.style.display =
-        window.scrollY > 450 ? "block" : "none";
-});
+document.getElementById("featured-projects").innerHTML =
+    projects.map(p => `
+        <article class="card">
 
-backTop.addEventListener("click", function () {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-});
+            <div class="project-gallery">
+                ${p.images.map(
+                    (img, i) => picture(
+                        img, p.title + " — Illustration " + (i + 1)
+                    )
+                ).join("")}
+            </div>
 
-document.getElementById("year").textContent =
-    new Date().getFullYear();
+            <div class="card-content">
+                <div class="eyebrow">Concept Study</div>
+
+                <h3>${p.title}</h3>
+                <strong>${p.subtitle}</strong>
+                <p>${p.description}</p>
+
+                ${p.tags.map(t =>
+                    `<span class="tag">${t}</span>`
+                ).join("")}
+
+                <div class="buttons">
+                    <a class="button"
+                       href="${folder + p.pdf}"
+                       target="_blank"
+                       rel="noopener">
+                        View Full Portfolio PDF
+                    </a>
+                </div>
+            </div>
+
+        </article>
+    `).join("");
+
+/* CONSTRUCTION PHOTOS */
+
+const sitePhotos = [
+    {
+        file: "site-1.jpg",
+        title: "RCC Slab and Beam Construction",
+        description:
+            "Formwork, beam reinforcement and site dimensional measurement."
+    },
+    {
+        file: "site-2.jpg",
+        title: "Residential Building Construction",
+        description:
+            "Brick masonry, RCC structural framework and material coordination."
+    }
+];
+
+document.getElementById("site-photos").innerHTML =
+    sitePhotos.map(p => `
+        <article class="card">
+            ${picture(p.file, p.title)}
+            <div class="card-content">
+                <h3>${p.title}</h3>
+                <p>${p.description}</p>
+            </div>
+        </article>
+    `).join("");
+
+/* CONSTRUCTION VIDEOS */
+
+const videos = [
+    "site-video-1.mp4",
+    "site-video-2.mp4",
+    "site-video-3.mp4",
+    "site-video-4.mp4"
+];
+
+document.getElementById("site-videos").innerHTML =
+    videos.map((file, i) => `
+        <article class="card">
+            <video controls preload="none">
+                <source
+                    src="${folder + file}"
+                    type="video/mp4">
+                Your browser does not support video playback.
+            </video>
+            <div class="caption">
+                Construction Field Documentation — Video ${i + 1}
+            </div>
+        </article>
+    `).join("");
+
+/* TECHNICAL DRAWINGS */
+
+const drawings = [
+    ["Foundation & Column Layout", "footing-column.pdf"],
+    ["Ground Floor GFC Drawing", "ground-floor-gfc.pdf"],
+    ["Roof Beam & Column Raising", "roof-beam-column.pdf"],
+    ["Bore Point Layout", "bore-point.pdf"],
+    ["Building Area Statement", "area-statement.pdf"],
+    ["First Floor Architectural GFC", "first-floor-gfc.pdf"],
+    ["Residential Architectural Layout", "residential-gfc.pdf"],
+    ["Electrical Services Layout", "electrical-layout.pdf"]
+];
+
+document.getElementById("drawing-list").innerHTML =
+    drawings.map(d => `
+        <article class="card">
+            <div class="card-content">
+                <div class="eyebrow">Technical Drawing</div>
+                <h3>${d[0]}</h3>
+
+                <a class="button-outline"
+                   href="${folder + d[1]}"
+                   target="_blank"
+                   rel="noopener">
+                    View Drawing PDF
+                </a>
+            </div>
+        </article>
+    `).join("");
+
+/* BACHELOR'S RESEARCH */
+
+const research = [
+    {
+        title: "Polypropylene Fibre Reinforced SCC",
+        image: "polypropylene-research.jpg",
+        text:
+            "Comparative investigation of flexural behaviour between polypropylene fibre-reinforced and conventional self-compacting concrete."
+    },
+    {
+        title: "Glass Fibre Reinforced SCC",
+        image: "glass-research.jpg",
+        text:
+            "Experimental investigation into the flexural characteristics of glass fibre-reinforced self-compacting concrete."
+    },
+    {
+        title: "Plastic Fibre Reinforced SCC",
+        image: "plastic-research.jpg",
+        text:
+            "Investigation of plastic fibre incorporation in self-compacting concrete and comparative flexural performance."
+    },
+    {
+        title: "Steel Fibre Reinforced SCC",
+        image: "steel-research.jpg",
+        text:
+            "Comparative assessment of steel fibre-reinforced self-compacting concrete under flexural loading."
+    }
+];
+
+document.getElementById("research-projects").innerHTML =
+    research.map(r => `
+        <article class="card">
+
+            ${picture(r.image, r.title)}
+
+            <div class="card-content">
+
+                <div class="eyebrow">Undergraduate Research</div>
+
+                <h3>${r.title}</h3>
+
+                <p>${r.text}</p>
+
+                <p>
+                    Supervisor: Dr. T. S. Lakshmi
+                    <br>
+                    SIMATS, Chennai, India
+                </p>
+
+                <span class="tag">Concrete Technology</span>
+                <span class="tag">Flexural Testing</span>
+                <span class="tag">Experimental Research</span>
+
+            </div>
+
+        </article>
+    `).join("");
+
+/* INDIAN SOCIETY PHOTOGRAPHS */
+
+const societyPhotos = [
+    {
+        file: "society-1.jpg",
+        title: "Indian Society Student Engagement"
+    },
+    {
+        file: "society-2.jpg",
+        title: "Salford Indian Society"
+    }
+];
+
+document.getElementById("society-photos").innerHTML =
+    societyPhotos.map(p => `
+        <article class="card">
+            ${picture(p.file, p.title)}
+            <div class="caption">${p.title}</div>
+        </article>
+    `).join("");
 
 </script>
 
