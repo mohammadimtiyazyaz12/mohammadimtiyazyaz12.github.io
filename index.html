@@ -4370,6 +4370,704 @@ about.innerHTML = `
 })();
 </script>
 
+<script>
+(() => {
+
+/* ==========================================
+   PREMIUM IVORY PORTFOLIO DESIGN
+   TIMES NEW ROMAN / EDITORIAL STYLE
+   ========================================== */
+
+const style = document.createElement("style");
+
+style.textContent = `
+
+:root {
+    --background: #f6f3eb;
+    --surface: #fffdf8;
+    --text: #292721;
+    --muted: #59544c;
+    --border: #dcd4c6;
+    --light: #eee9df;
+    --accent: #96754d;
+    --bronze: #71553b;
+}
+
+/* GLOBAL TYPOGRAPHY */
+
+body,
+body *,
+button,
+input,
+textarea,
+select {
+    font-family: "Times New Roman", Times, serif !important;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    background: var(--background) !important;
+    color: var(--text) !important;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+::selection {
+    background: #dfd2bc;
+    color: #292721;
+}
+
+.container {
+    max-width: 1420px !important;
+    padding: 0 6% !important;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: rgba(246,243,235,0.96) !important;
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border) !important;
+    box-shadow: 0 4px 20px rgba(60,45,25,0.04);
+}
+
+.nav-inner {
+    max-width: 1500px !important;
+    padding: 22px 5% !important;
+}
+
+.logo {
+    font-size: 36px !important;
+    font-weight: 700 !important;
+    letter-spacing: -1px !important;
+    color: var(--bronze) !important;
+}
+
+.nav-links {
+    font-size: 16px !important;
+    gap: 24px !important;
+}
+
+.nav-links a {
+    position: relative;
+    color: var(--text) !important;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--bronze) !important;
+    text-decoration: none !important;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* HOMEPAGE */
+
+#home {
+    min-height: 82vh;
+    padding: 100px 0 !important;
+}
+
+#home.mih-portrait-ready {
+    display: grid !important;
+    grid-template-columns:
+        minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 65px;
+}
+
+.mih-hero-copy {
+    min-width: 0;
+    animation: mihEntrance 0.9s ease both;
+}
+
+#home h1 {
+    font-size: clamp(48px, 6.4vw, 100px) !important;
+    font-weight: 700 !important;
+    letter-spacing: -2px !important;
+    line-height: 1.03 !important;
+    color: var(--text) !important;
+    margin: 25px 0 !important;
+}
+
+#home h2 {
+    font-size: clamp(24px, 3vw, 34px) !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+    color: var(--bronze) !important;
+}
+
+#home p {
+    font-size: 19px !important;
+    line-height: 1.8 !important;
+    color: var(--muted) !important;
+}
+
+.mih-portrait {
+    position: relative;
+    display: none;
+    margin: 15px;
+    padding: 12px;
+    border: 1px solid var(--accent);
+    background: #fffdf8;
+    box-shadow: 18px 22px 45px rgba(67,50,28,0.13);
+}
+
+.mih-portrait-ready .mih-portrait {
+    display: block;
+    animation: mihEntrance 1.2s ease both;
+}
+
+.mih-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 335 / 465;
+    object-fit: cover;
+}
+
+.mih-portrait figcaption {
+    padding: 15px 5px 5px;
+    text-align: center;
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: var(--bronze);
+}
+
+/* LARGE SECTION HEADINGS */
+
+section {
+    padding: 90px 0 !important;
+    border-color: var(--border) !important;
+}
+
+section h2,
+.section-heading,
+.mih-about-headline {
+    font-size: clamp(38px, 5vw, 64px) !important;
+    font-weight: 700 !important;
+    line-height: 1.15 !important;
+    letter-spacing: -1px !important;
+    color: var(--text) !important;
+    margin-bottom: 28px !important;
+}
+
+section h2::after {
+    content: "";
+    display: block;
+    height: 2px;
+    width: 65px;
+    background: var(--accent);
+    margin-top: 22px;
+}
+
+/* LARGE SUBHEADINGS */
+
+section h3,
+.card h3,
+.timeline-item h3,
+.mih-about-card h3,
+.academic-card h3,
+.ap-card h3 {
+    font-size: clamp(25px, 2.6vw, 33px) !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
+    color: var(--text) !important;
+    letter-spacing: -0.4px !important;
+}
+
+.subheading,
+.ap-title,
+.academic-title,
+.mih-about-vision h3 {
+    font-size: clamp(30px, 3.5vw, 42px) !important;
+    font-weight: 700 !important;
+    color: var(--bronze) !important;
+    margin-top: 40px !important;
+    margin-bottom: 24px !important;
+}
+
+section h4,
+.ap-card h4,
+.academic-card h4 {
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    color: var(--bronze) !important;
+    line-height: 1.4 !important;
+    margin-top: 22px !important;
+    margin-bottom: 10px !important;
+}
+
+/* BODY TEXT */
+
+section p,
+section li,
+.card p,
+.card li,
+.ap-card p,
+.ap-card li,
+.ap-intro p,
+.ap-intro li,
+.academic-card p,
+.academic-card li,
+.mih-about-card p,
+.mih-about-text p,
+.mih-about-vision p {
+    font-size: 18px !important;
+    line-height: 1.8 !important;
+    color: var(--muted) !important;
+}
+
+.section-description {
+    font-size: 20px !important;
+    max-width: 1000px !important;
+}
+
+.eyebrow,
+.ap-label,
+.academic-label,
+.mih-about-label {
+    font-size: 13px !important;
+    letter-spacing: 3px !important;
+    font-weight: 700 !important;
+    color: var(--bronze) !important;
+}
+
+.meta,
+.caption {
+    font-size: 15px !important;
+    color: var(--muted) !important;
+}
+
+/* PREMIUM CARDS */
+
+.card,
+.ap-card,
+.ap-intro,
+.academic-card,
+.academic-header,
+.academic-dissertation,
+.mih-about-card,
+.ap-metric,
+.ap-step,
+.ap-details {
+    background: #fffdf8 !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 5px 20px rgba(65,50,30,0.035);
+}
+
+.card,
+.ap-card,
+.academic-card,
+.mih-about-card {
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+}
+
+@media (hover: hover) {
+
+    .card:hover,
+    .ap-card:hover,
+    .academic-card:hover,
+    .mih-about-card:hover {
+        transform: translateY(-5px);
+        border-color: #b6a187 !important;
+        box-shadow:
+            0 15px 35px rgba(65,50,30,0.09);
+    }
+
+}
+
+.card-content {
+    padding: 28px !important;
+}
+
+.grid,
+.ap-grid,
+.academic-grid,
+.mih-about-grid {
+    gap: 28px !important;
+}
+
+.ap-summary,
+.academic-outcome,
+.mih-about-vision,
+.notice {
+    background: #eee9df !important;
+    border-color: var(--accent) !important;
+}
+
+.ap-metric strong {
+    font-size: 38px !important;
+    color: var(--bronze) !important;
+}
+
+.ap-metric small {
+    font-size: 15px !important;
+}
+
+/* BUTTONS AND LINKS */
+
+.button {
+    background: #514638 !important;
+    color: #ffffff !important;
+    border: 1px solid #514638 !important;
+    border-radius: 4px !important;
+    font-size: 16px !important;
+    padding: 14px 25px !important;
+}
+
+.button-outline,
+.mih-about-links a {
+    background: transparent !important;
+    color: var(--bronze) !important;
+    border: 1px solid var(--accent) !important;
+    border-radius: 4px !important;
+    font-size: 16px !important;
+    padding: 14px 25px !important;
+}
+
+.button,
+.button-outline,
+.mih-about-links a {
+    transition:
+        background 0.3s,
+        color 0.3s,
+        transform 0.3s;
+}
+
+.button:hover,
+.button-outline:hover,
+.mih-about-links a:hover {
+    background: var(--bronze) !important;
+    color: white !important;
+    opacity: 1 !important;
+    transform: translateY(-2px);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--bronze);
+    outline-offset: 5px;
+}
+
+.tag {
+    background: #f1ece2 !important;
+    color: var(--bronze) !important;
+    border: 1px solid #ded4c3 !important;
+    font-size: 13px !important;
+    padding: 7px 12px !important;
+}
+
+/* PHOTO AND VIDEO GALLERIES */
+
+.media,
+.placeholder {
+    background: #eee9df !important;
+}
+
+.media img {
+    transition: transform 0.6s ease;
+}
+
+@media (hover: hover) {
+
+    .media:hover img {
+        transform: scale(1.035);
+    }
+
+}
+
+video {
+    border-radius: 5px;
+}
+
+/* ANIMATIONS */
+
+@keyframes mihEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+.mih-reveal-active {
+    animation: mihEntrance 0.65s ease both;
+}
+
+/* FOOTER */
+
+footer {
+    background: #eee9df !important;
+    color: var(--bronze) !important;
+    border-top: 1px solid var(--border) !important;
+    font-size: 16px !important;
+    padding: 55px 20px !important;
+}
+
+/* RESPONSIVE TABLET AND MOBILE */
+
+@media (max-width: 950px) {
+
+    #home.mih-portrait-ready {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .mih-portrait {
+        max-width: 380px;
+        margin: 15px auto;
+    }
+
+    #home {
+        min-height: auto;
+        padding: 65px 0 !important;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .container {
+        padding: 0 5% !important;
+    }
+
+    .nav-inner {
+        display: block !important;
+        padding: 12px 5% !important;
+    }
+
+    .nav-links {
+        overflow-x: auto;
+        flex-wrap: nowrap !important;
+        white-space: nowrap;
+        gap: 18px !important;
+        padding: 8px 0;
+        font-size: 15px !important;
+    }
+
+    .logo {
+        font-size: 30px !important;
+    }
+
+    section {
+        padding: 55px 0 !important;
+    }
+
+    #home h1 {
+        font-size: 49px !important;
+        letter-spacing: -1px !important;
+    }
+
+    section p,
+    section li {
+        font-size: 17px !important;
+    }
+
+    .ap-grid,
+    .academic-grid,
+    .mih-about-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .ap-metrics,
+    .ap-process {
+        grid-template-columns: 1fr !important;
+    }
+
+    .card-content,
+    .ap-card,
+    .mih-about-card {
+        padding: 22px !important;
+    }
+
+}
+
+/* ACCESSIBLE REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+
+`;
+
+document.head.appendChild(style);
+
+
+/* ==========================================
+   ADD PROFESSIONAL PORTRAIT TO HOMEPAGE
+   ========================================== */
+
+const home = document.getElementById("home");
+
+if (home && !home.querySelector(".mih-portrait")) {
+
+    const copy = document.createElement("div");
+
+    copy.className = "mih-hero-copy";
+
+    while (home.firstChild) {
+        copy.appendChild(home.firstChild);
+    }
+
+    home.appendChild(copy);
+
+    const portrait = document.createElement("figure");
+
+    portrait.className = "mih-portrait";
+
+    const image = document.createElement("img");
+
+    image.alt = "Mohammad Imtiyaz Haneef — Professional portrait";
+
+    image.loading = "eager";
+
+    image.onload = () => {
+        home.classList.add("mih-portrait-ready");
+    };
+
+    image.onerror = () => {
+        home.classList.remove("mih-portrait-ready");
+    };
+
+    const caption = document.createElement("figcaption");
+
+    caption.textContent = "ENGINEERING · RESEARCH · INNOVATION";
+
+    portrait.appendChild(image);
+    portrait.appendChild(caption);
+
+    home.appendChild(portrait);
+
+    image.src = "./profile.jpg";
+
+}
+
+
+/* ==========================================
+   SMOOTH SCROLL ENTRANCE ANIMATIONS
+   ========================================== */
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+if (!reducedMotion && "IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add(
+                        "mih-reveal-active"
+                    );
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.08
+        }
+    );
+
+    document.querySelectorAll(
+        "section h2, .card, .ap-card, " +
+        ".ap-intro, .mih-about-card, " +
+        ".timeline-item, .academic-card"
+    ).forEach(element => {
+
+        if (element.getBoundingClientRect().top >
+            window.innerHeight) {
+
+            observer.observe(element);
+
+        }
+
+    });
+
+}
+
+
+/* ==========================================
+   AUTOMATIC NAVIGATION SPACING
+   ========================================== */
+
+const navigation = document.querySelector("nav");
+
+if (navigation) {
+
+    const updateOffset = () => {
+
+        document.documentElement.style.scrollPaddingTop =
+            (navigation.offsetHeight + 20) + "px";
+
+    };
+
+    updateOffset();
+
+    window.addEventListener("resize", updateOffset);
+
+    if ("ResizeObserver" in window) {
+
+        const resizeObserver =
+            new ResizeObserver(updateOffset);
+
+        resizeObserver.observe(navigation);
+
+    }
+
+}
+
+})();
+</script>
+
+
 
 
 
