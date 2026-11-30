@@ -6651,8 +6651,9 @@ document.querySelectorAll("#career-pathways .career-download")
 
             if (!heading) return;
 
-             const card = heading.closest("article.card")     || heading.closest(".card");   
-                || heading.closest(".card");
+             
+const card = heading.closest(".ap-intro, article.card, .card");
+
 
             if (!card) return;
 
