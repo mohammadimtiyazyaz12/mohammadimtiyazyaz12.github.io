@@ -7198,6 +7198,462 @@ const card = heading.closest(".ap-intro, article.card, .card");
 }
 </style>
 
+<style>
+
+/* ==========================================
+   MIH CINEMATIC PORTFOLIO ANIMATIONS
+========================================== */
+
+/* Neutralise previous scroll reveal effects */
+
+html.mih-magic-on .mih-scroll-reveal.mih-reveal-pending,
+html.mih-magic-on .mih-scroll-reveal.mih-reveal-visible {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+    transition: none !important;
+}
+
+/* ==========================================
+   MAIN HEADINGS
+========================================== */
+
+@keyframes mihMagicHeading {
+
+    0% {
+        opacity: 0;
+        translate: 0 -80px;
+        scale: 0.92;
+        filter: blur(6px);
+    }
+
+    65% {
+        opacity: 1;
+        translate: 0 5px;
+        scale: 1.01;
+        filter: blur(0);
+    }
+
+    100% {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+        filter: blur(0);
+    }
+
+}
+
+/* ==========================================
+   SUBHEADINGS
+========================================== */
+
+@keyframes mihMagicSubheading {
+
+    0% {
+        opacity: 0;
+        translate: 0 45px;
+    }
+
+    100% {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+}
+
+/* ==========================================
+   PHOTOGRAPHS AND VIDEOS
+========================================== */
+
+@keyframes mihMagicImage {
+
+    0% {
+        opacity: 0;
+        scale: 0.82;
+        translate: 0 60px;
+        clip-path: inset(12% 12% 12% 12%);
+    }
+
+    65% {
+        opacity: 1;
+        scale: 1.015;
+        translate: 0 -3px;
+        clip-path: inset(0);
+    }
+
+    100% {
+        opacity: 1;
+        scale: 1;
+        translate: 0 0;
+        clip-path: inset(0);
+    }
+
+}
+
+/* ==========================================
+   COUNTRY FLAGS AND LOGOS
+========================================== */
+
+@keyframes mihMagicPop {
+
+    0% {
+        opacity: 0;
+        scale: 0.35;
+        rotate: -15deg;
+        translate: 0 -35px;
+    }
+
+    65% {
+        opacity: 1;
+        scale: 1.12;
+        rotate: 3deg;
+        translate: 0 4px;
+    }
+
+    100% {
+        opacity: 1;
+        scale: 1;
+        rotate: 0deg;
+        translate: 0 0;
+    }
+
+}
+
+/* ==========================================
+   WRITTEN CONTENT
+========================================== */
+
+@keyframes mihMagicText {
+
+    0% {
+        opacity: 0;
+        translate: 0 25px;
+    }
+
+    100% {
+        opacity: 1;
+        translate: 0 0;
+    }
+
+}
+
+/* ==========================================
+   APPLY CINEMATIC ANIMATIONS
+========================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    html.mih-magic-on body
+    .mih-magic-target.mih-magic-play {
+
+        animation-name: var(--magic-effect) !important;
+
+        animation-duration:
+            var(--magic-duration, 1.2s) !important;
+
+        animation-timing-function:
+            cubic-bezier(0.16, 1, 0.3, 1) !important;
+
+        animation-delay:
+            var(--magic-delay, 0ms) !important;
+
+        animation-fill-mode: backwards !important;
+
+        animation-iteration-count: 1 !important;
+
+        animation-direction: normal !important;
+
+        animation-play-state: running !important;
+
+    }
+
+    /* Keep keyboard navigation accessible */
+
+    html.mih-magic-on body
+    .mih-magic-target:focus-within {
+
+        animation: none !important;
+        opacity: 1 !important;
+        translate: none !important;
+        scale: none !important;
+        rotate: none !important;
+        filter: none !important;
+        clip-path: none !important;
+
+    }
+
+}
+
+/* ==========================================
+   REDUCED MOTION AND PRINT SUPPORT
+========================================== */
+
+@media (prefers-reduced-motion: reduce), print {
+
+    html.mih-magic-on body
+    .mih-magic-target {
+
+        animation: none !important;
+        opacity: 1 !important;
+        translate: none !important;
+        scale: none !important;
+        rotate: none !important;
+        filter: none !important;
+        clip-path: none !important;
+
+    }
+
+}
+
+</style>
+
+<script>
+(() => {
+
+    function initialiseCinematicPortfolio() {
+
+        if (
+            document.documentElement.classList.contains(
+                "mih-magic-on"
+            )
+        ) {
+            return;
+        }
+
+        if (
+            !("IntersectionObserver" in window) ||
+            window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches
+        ) {
+            return;
+        }
+
+        const mobile = window.innerWidth <= 768;
+
+        /* Select portfolio content */
+
+        const selectors = [
+
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+
+            "section img",
+            "section video",
+
+            "section p",
+
+            ".mih-university-name",
+            ".mih-degree-title",
+
+            ".mih-accreditation-heading",
+
+            ".mih-about-headline",
+            ".mih-about-subtitle",
+
+            ".io-country",
+            ".gm-country"
+
+        ].join(",");
+
+        /* Assign different animation effects */
+
+        function configureElement(element, index) {
+
+            const tag = element.tagName.toLowerCase();
+
+            const isFlag = element.matches(
+                ".io-country, .gm-country"
+            );
+
+            const isLogo =
+                tag === "img" &&
+                /logo|accreditation/i.test(
+                    (element.className || "") +
+                    " " +
+                    (element.getAttribute("src") || "")
+                );
+
+            let effect = "mihMagicText";
+            let duration = "0.85s";
+
+            if (isFlag || isLogo) {
+
+                effect = "mihMagicPop";
+                duration = mobile ? "0.75s" : "1.1s";
+
+            } else if (tag === "h1" || tag === "h2") {
+
+                effect = "mihMagicHeading";
+                duration = mobile ? "1.0s" : "1.5s";
+
+            } else if (
+                tag === "img" ||
+                tag === "video"
+            ) {
+
+                effect = "mihMagicImage";
+                duration = mobile ? "1.0s" : "1.5s";
+
+            } else if (
+                element.matches(
+                    "h3, h4, " +
+                    ".mih-university-name, " +
+                    ".mih-degree-title, " +
+                    ".mih-accreditation-heading, " +
+                    ".mih-about-headline, " +
+                    ".mih-about-subtitle"
+                )
+            ) {
+
+                effect = "mihMagicSubheading";
+                duration = mobile ? "0.85s" : "1.2s";
+
+            }
+
+            element.style.setProperty(
+                "--magic-effect",
+                effect
+            );
+
+            element.style.setProperty(
+                "--magic-duration",
+                duration
+            );
+
+            const delay = isFlag || isLogo
+                ? (index % 5) * 100
+                : (index % 3) * 60;
+
+            element.style.setProperty(
+                "--magic-delay",
+                `${delay}ms`
+            );
+
+        }
+
+        /* Trigger when elements enter the screen */
+
+        const observer = new IntersectionObserver(
+
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (!entry.isIntersecting) return;
+
+                    entry.target.classList.add(
+                        "mih-magic-play"
+                    );
+
+                    observer.unobserve(entry.target);
+
+                });
+
+            },
+
+            {
+                threshold: 0,
+                rootMargin: "0px"
+            }
+
+        );
+
+        /* Avoid registering the same element twice */
+
+        const registered = new WeakSet();
+
+        function registerContent() {
+
+            document.querySelectorAll(selectors)
+                .forEach((element, index) => {
+
+                    if (registered.has(element)) return;
+
+                    if (
+                        element.closest(
+                            "nav, [role='navigation'], dialog"
+                        )
+                    ) {
+                        return;
+                    }
+
+                    if (
+                        element.closest("header") &&
+                        !element.closest("#home")
+                    ) {
+                        return;
+                    }
+
+                    if (element.closest("[hidden]")) return;
+
+                    registered.add(element);
+
+                    configureElement(element, index);
+
+                    element.classList.add(
+                        "mih-magic-target"
+                    );
+
+                    observer.observe(element);
+
+                });
+
+        }
+
+        document.documentElement.classList.add(
+            "mih-magic-on"
+        );
+
+        registerContent();
+
+        /* Support dynamically inserted portfolio sections */
+
+        let scheduled = false;
+
+        const changes = new MutationObserver(() => {
+
+            if (scheduled) return;
+
+            scheduled = true;
+
+            requestAnimationFrame(() => {
+
+                scheduled = false;
+                registerContent();
+
+            });
+
+        });
+
+        changes.observe(document.body, {
+
+            childList: true,
+            subtree: true
+
+        });
+
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initialiseCinematicPortfolio,
+            { once: true }
+        );
+
+    } else {
+
+        initialiseCinematicPortfolio();
+
+    }
+
+})();
+</script>
+
 
 
 
