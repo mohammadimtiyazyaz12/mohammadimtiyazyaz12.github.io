@@ -7164,6 +7164,41 @@ const card = heading.closest(".ap-intro, article.card, .card");
 })();
 </script>
 
+<style>
+@keyframes mihPremiumDrop {
+    0% {
+        opacity: 0;
+        transform: translateY(-60px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .mih-scroll-reveal.mih-reveal-pending {
+        animation: none !important;
+        opacity: 0;
+        transform: translateY(-60px);
+        transition: none !important;
+    }
+
+    .mih-scroll-reveal.mih-reveal-visible {
+        animation: mihPremiumDrop 1.1s
+            cubic-bezier(0.16, 1, 0.3, 1)
+            var(--mih-delay, 0ms)
+            backwards !important;
+
+        transition: none !important;
+    }
+
+}
+</style>
+
+
 
 
 
