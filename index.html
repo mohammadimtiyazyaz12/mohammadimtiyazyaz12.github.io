@@ -6179,6 +6179,696 @@ document.querySelectorAll("#career-pathways .career-download")
 })();
 </script>
 
+<script>
+(() => {
+
+    function upgradeEducation() {
+
+        const education = document.getElementById("education");
+
+        if (!education) return;
+
+        if (document.getElementById("mih-education-upgrade")) return;
+
+        /* =========================================
+           EDUCATION STYLES
+        ========================================= */
+
+        const style = document.createElement("style");
+
+        style.id = "mih-education-upgrade";
+
+        style.textContent = `
+
+            #education .mih-university-card {
+                background: #fffdf8;
+                border: 1px solid #dcd4c6;
+                border-radius: 9px;
+                overflow: hidden;
+                min-width: 0;
+            }
+
+            #education .mih-university-campus {
+                display: block;
+                width: 100%;
+                height: clamp(210px, 26vw, 340px);
+                object-fit: cover;
+                object-position: center;
+                border-bottom: 1px solid #dcd4c6;
+            }
+
+            #education .mih-university-identity {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+                margin: 16px 0 20px;
+                padding: 16px;
+                background: #ffffff;
+                border: 1px solid #e4dbcd;
+                border-radius: 6px;
+            }
+
+            #education .mih-university-logo {
+                display: block;
+                width: 85px;
+                height: 85px;
+                object-fit: contain;
+                flex-shrink: 0;
+            }
+
+            #education .mih-university-name {
+                font-family: "Times New Roman", Times, serif;
+                font-size: clamp(20px, 2.5vw, 27px);
+                font-weight: bold;
+                line-height: 1.3;
+                color: #292620;
+            }
+
+            #education .mih-university-location {
+                margin-top: 7px;
+                color: #71553b;
+                font-size: 14px;
+                line-height: 1.5;
+            }
+
+            #education .mih-degree-title {
+                font-family: "Times New Roman", Times, serif;
+                font-size: clamp(23px, 3vw, 32px);
+                color: #292620;
+                line-height: 1.3;
+                margin-bottom: 12px;
+            }
+
+            #education .mih-degree-grade {
+                font-weight: bold;
+                color: #71553b;
+                font-size: 17px;
+                margin: 15px 0;
+            }
+
+            #education .mih-accreditations {
+                padding: 20px;
+                margin: 24px 0;
+                background: #f3efe5;
+                border: 1px solid #dcd4c6;
+                border-left: 3px solid #96754d;
+                border-radius: 6px;
+            }
+
+            #education .mih-accreditation-heading {
+                font-size: 21px;
+                font-weight: bold;
+                color: #71553b;
+                line-height: 1.4;
+                margin-bottom: 18px;
+            }
+
+            #education .mih-accreditation-grid {
+                display: grid;
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            #education .mih-accreditation-card {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                padding: 16px 10px;
+                background: #ffffff;
+                border: 1px solid #e4dbcd;
+                border-radius: 6px;
+                min-width: 0;
+                transition: transform .2s ease;
+            }
+
+            #education .mih-accreditation-card:hover {
+                transform: translateY(-3px);
+                border-color: #96754d;
+            }
+
+            #education .mih-accreditation-logo {
+                display: block;
+                width: 100%;
+                max-width: 140px;
+                height: 75px;
+                object-fit: contain;
+                margin: 0 auto 12px;
+            }
+
+            #education .mih-accreditation-code {
+                font-size: 19px;
+                font-weight: bold;
+                color: #71553b;
+                margin-bottom: 7px;
+            }
+
+            #education .mih-accreditation-name {
+                color: #292620;
+                font-size: 14px;
+                font-weight: bold;
+                line-height: 1.4;
+            }
+
+            #education .mih-accreditation-detail {
+                font-size: 13px;
+                color: #514638;
+                margin-top: 8px;
+                line-height: 1.6;
+            }
+
+            #education .mih-accreditation-note {
+                font-size: 13px;
+                color: #514638;
+                line-height: 1.7;
+                margin-top: 18px;
+            }
+
+            #education .mih-academic-link {
+                display: inline-block;
+                font-size: 13px;
+                color: #71553b;
+                text-decoration: underline;
+                text-underline-offset: 4px;
+                margin-top: 12px;
+            }
+
+            #education img[hidden] {
+                display: none !important;
+            }
+
+            @media (max-width: 650px) {
+
+                #education .mih-university-identity {
+                    gap: 12px;
+                    padding: 12px;
+                }
+
+                #education .mih-university-logo {
+                    width: 65px;
+                    height: 65px;
+                }
+
+                #education .mih-accreditations {
+                    padding: 14px;
+                }
+
+                #education .mih-accreditation-grid {
+                    grid-template-columns:
+                        repeat(2, minmax(0, 1fr));
+                }
+
+                #education .mih-accreditation-logo {
+                    height: 60px;
+                }
+
+            }
+
+            @media (max-width: 360px) {
+
+                #education .mih-accreditation-grid {
+                    grid-template-columns: 1fr;
+                }
+
+            }
+
+            @media (prefers-reduced-motion: reduce) {
+
+                #education .mih-accreditation-card {
+                    transition: none;
+                }
+
+                #education .mih-accreditation-card:hover {
+                    transform: none;
+                }
+
+            }
+
+        `;
+
+        document.head.appendChild(style);
+
+        /* =========================================
+           UNIVERSITY INFORMATION
+        ========================================= */
+
+        const universities = [
+
+            {
+                id: "salford",
+
+                pattern: /MSc.*Construction Management/i,
+
+                name: "University of Salford",
+
+                location: "Salford, United Kingdom",
+
+                degree:
+                    "Master of Science (MSc) in Construction Management",
+
+                grade:
+                    "Degree classification: Merit",
+
+                campus: "salford-campus.jpg",
+
+                logo: "salford-logo.png",
+
+                website:
+                    "https://www.salford.ac.uk/",
+
+                accreditationTitle:
+                    "Professional Programme Accreditation",
+
+                source:
+                    "https://www.salford.ac.uk/courses/postgraduate/construction-management",
+
+                note:
+                    "The MSc Construction Management programme is accredited by CIOB, RICS and APM. Programme accreditation does not confer individual professional membership.",
+
+                bodies: [
+
+                    {
+                        code: "CIOB",
+
+                        name:
+                            "Chartered Institute of Building",
+
+                        detail:
+                            "Programme Accreditation",
+
+                        logo: "ciob-logo.png",
+
+                        url: "https://www.ciob.org/"
+                    },
+
+                    {
+                        code: "RICS",
+
+                        name:
+                            "Royal Institution of Chartered Surveyors",
+
+                        detail:
+                            "Programme Accreditation",
+
+                        logo: "rics-logo.png",
+
+                        url: "https://www.rics.org/"
+                    },
+
+                    {
+                        code: "APM",
+
+                        name:
+                            "Association for Project Management",
+
+                        detail:
+                            "Programme Accreditation",
+
+                        logo: "apm-logo.png",
+
+                        url: "https://www.apm.org.uk/"
+                    }
+
+                ]
+
+            },
+
+            {
+                id: "simats",
+
+                pattern:
+                    /(?:BE|Bachelor of Engineering).*Civil Engineering/i,
+
+                name:
+                    "Saveetha Institute of Medical and Technical Sciences (SIMATS)",
+
+                location:
+                    "Deemed-to-be-University | Saveetha School of Engineering | Chennai, India",
+
+                degree:
+                    "Bachelor of Engineering (BE) in Civil Engineering",
+
+                grade:
+                    "Degree classification: First Class",
+
+                campus: "simats-campus.jpg",
+
+                logo: "simats-logo.png",
+
+                website:
+                    "https://www.saveetha.com/",
+
+                accreditationTitle:
+                    "Institutional Recognition & Accreditations",
+
+                source:
+                    "https://simatsengineering.com/simats-accreditations",
+
+                note:
+                    "Institutional recognition and accreditation information is based on the university's published records. IET accreditation relates to selected engineering programmes and is not presented as accreditation of the BE Civil Engineering degree.",
+
+                bodies: [
+
+                    {
+                        code: "UGC",
+
+                        name:
+                            "University Grants Commission",
+
+                        detail:
+                            "Deemed-to-be-University under Section 3 of the UGC Act, 1956; Section 12(B) recognition reported by SIMATS.",
+
+                        logo: "ugc-logo.png",
+
+                        url: "https://www.ugc.gov.in/"
+                    },
+
+                    {
+                        code: "NAAC",
+
+                        name:
+                            "National Assessment and Accreditation Council",
+
+                        detail:
+                            "A++ Institutional Accreditation",
+
+                        logo: "naac-logo.png",
+
+                        url: "https://www.naac.gov.in/"
+                    },
+
+                    {
+                        code: "AICTE",
+
+                        name:
+                            "All India Council for Technical Education",
+
+                        detail:
+                            "Engineering programme approval reported by SIMATS.",
+
+                        logo: "aicte-logo.png",
+
+                        url: "https://www.aicte-india.org/"
+                    },
+
+                    {
+                        code: "QS I-GAUGE",
+
+                        name:
+                            "Institutional Rating",
+
+                        detail:
+                            "Platinum rating reported by SIMATS Engineering.",
+
+                        logo: "qs-igauge-logo.png",
+
+                        url: "https://www.igauge.in/"
+                    },
+
+                    {
+                        code: "IET",
+
+                        name:
+                            "Institution of Engineering and Technology, United Kingdom",
+
+                        detail:
+                            "Accreditation of selected other engineering programmes; Civil Engineering coverage not established.",
+
+                        logo: "iet-logo.png",
+
+                        url: "https://www.theiet.org/"
+                    },
+
+                    {
+                        code: "ISO 9001:2015",
+
+                        name:
+                            "Quality Management System",
+
+                        detail:
+                            "Certification reported by SIMATS Engineering.",
+
+                        logo: "",
+
+                        url: "https://www.iso.org/"
+                    }
+
+                ]
+
+            }
+
+        ];
+
+        /* =========================================
+           IMAGE ERROR HANDLING
+        ========================================= */
+
+        function protectImages(element) {
+
+            element.querySelectorAll("img").forEach(img => {
+
+                img.addEventListener("error", () => {
+                    img.hidden = true;
+                });
+
+                if (img.complete && img.naturalWidth === 0) {
+                    img.hidden = true;
+                }
+
+            });
+
+        }
+
+        /* =========================================
+           UPDATE EXISTING UNIVERSITY CARDS
+        ========================================= */
+
+        universities.forEach(university => {
+
+            const heading = [...education.querySelectorAll("h3")]
+                .find(h => university.pattern.test(h.textContent));
+
+            if (!heading) return;
+
+            const card = heading.closest("article.card")
+                || heading.closest(".card");
+
+            if (!card) return;
+
+            const content = heading.closest(".card-content")
+                || heading.parentElement;
+
+            if (!content) return;
+
+            if (card.querySelector(".mih-university-identity")) return;
+
+            card.classList.add("mih-university-card");
+
+            /* Campus photograph */
+
+            const campus = document.createElement("img");
+
+            campus.className = "mih-university-campus";
+
+            campus.alt = university.name + " campus";
+
+            campus.loading = "lazy";
+
+            campus.decoding = "async";
+
+            campus.addEventListener("error", () => {
+                campus.hidden = true;
+            });
+
+            campus.src = "./" + university.campus;
+
+            card.prepend(campus);
+
+            /* Preserve original degree details */
+
+            const originalName = [...content.children].find(el =>
+                el.tagName === "STRONG" &&
+                (
+                    el.textContent.includes("University of Salford") ||
+                    el.textContent.includes("Saveetha Institute")
+                )
+            );
+
+            if (originalName) {
+                originalName.remove();
+            }
+
+            heading.textContent = university.degree;
+
+            heading.classList.add("mih-degree-title");
+
+            /* University logo and official name */
+
+            const identity = document.createElement("div");
+
+            identity.className = "mih-university-identity";
+
+            identity.id = university.id + "-identity";
+
+            identity.innerHTML = `
+
+                <img
+                    class="mih-university-logo"
+                    src="./${university.logo}"
+                    alt="${university.name} logo"
+                    loading="lazy"
+                >
+
+                <div>
+
+                    <div class="mih-university-name">
+                        ${university.name}
+                    </div>
+
+                    <div class="mih-university-location">
+                        ${university.location}
+                    </div>
+
+                    <a class="mih-academic-link"
+                       href="${university.website}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Official university website
+
+                    </a>
+
+                </div>
+
+            `;
+
+            heading.before(identity);
+
+            /* Degree classification */
+
+            let grade = [...content.querySelectorAll("p")]
+                .find(p =>
+                    /Degree classification:/i.test(p.textContent)
+                );
+
+            if (!grade) {
+
+                grade = document.createElement("p");
+
+                heading.after(grade);
+
+            }
+
+            grade.textContent = university.grade;
+
+            grade.classList.add("mih-degree-grade");
+
+            /* Accreditation panel */
+
+            const accreditation = document.createElement("div");
+
+            accreditation.className = "mih-accreditations";
+
+            accreditation.id = university.id + "-recognitions";
+
+            accreditation.innerHTML = `
+
+                <h4 class="mih-accreditation-heading">
+                    ${university.accreditationTitle}
+                </h4>
+
+                <div class="mih-accreditation-grid">
+
+                    ${university.bodies.map(body => `
+
+                        <a
+                            class="mih-accreditation-card"
+                            href="${body.url}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+
+                            ${body.logo ? `
+
+                                <img
+                                    class="mih-accreditation-logo"
+                                    src="./${body.logo}"
+                                    alt="${body.code} logo"
+                                    loading="lazy"
+                                >
+
+                            ` : ""}
+
+                            <div class="mih-accreditation-code">
+                                ${body.code}
+                            </div>
+
+                            <div class="mih-accreditation-name">
+                                ${body.name}
+                            </div>
+
+                            <div class="mih-accreditation-detail">
+                                ${body.detail}
+                            </div>
+
+                        </a>
+
+                    `).join("")}
+
+                </div>
+
+                <p class="mih-accreditation-note">
+                    ${university.note}
+                </p>
+
+                <a
+                    class="mih-academic-link"
+                    href="${university.source}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Official accreditation information
+                </a>
+
+            `;
+
+            grade.after(accreditation);
+
+            protectImages(card);
+
+        });
+
+        /* =========================================
+           EDUCATION SECTION TITLE
+        ========================================= */
+
+        const title = education.querySelector("h2");
+
+        if (title) {
+            title.textContent = "Education & Accreditation";
+        }
+
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            upgradeEducation,
+            { once: true }
+        );
+
+    } else {
+
+        upgradeEducation();
+
+    }
+
+})();
+</script>
+
+
 
 
 
