@@ -6887,6 +6887,284 @@ const card = heading.closest(".ap-intro, article.card, .card");
 }
 </style>
 
+<style>
+/* ==========================================
+   GLOBAL SCROLL REVEAL ANIMATIONS
+========================================== */
+
+.mih-scroll-reveal {
+    opacity: 1;
+    transform: none;
+}
+
+.mih-scroll-reveal.mih-reveal-pending {
+    opacity: 0;
+    transform: translate3d(0, -24px, 0);
+}
+
+.mih-scroll-reveal.mih-reveal-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+
+    transition:
+        opacity 0.75s ease,
+        transform 0.85s cubic-bezier(
+            0.22, 1, 0.36, 1
+        );
+
+    transition-delay: var(--mih-delay, 0ms);
+}
+
+/* Prevent animations affecting accessibility */
+
+.mih-scroll-reveal:focus-within {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+/* Mobile optimisation */
+
+@media (max-width: 768px) {
+
+    .mih-scroll-reveal.mih-reveal-pending {
+        transform: translate3d(0, -15px, 0);
+    }
+
+    .mih-scroll-reveal.mih-reveal-visible {
+
+        transition:
+            opacity 0.55s ease,
+            transform 0.65s cubic-bezier(
+                0.22, 1, 0.36, 1
+            );
+
+    }
+
+}
+
+/* Respect device accessibility preferences */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .mih-scroll-reveal,
+    .mih-scroll-reveal.mih-reveal-pending,
+    .mih-scroll-reveal.mih-reveal-visible {
+
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+
+    }
+
+}
+</style>
+
+<script>
+(() => {
+
+    function initialiseScrollReveal() {
+
+        if (
+            !("IntersectionObserver" in window) ||
+            window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches
+        ) {
+            return;
+        }
+
+        const selectors = [
+
+            "main section h2",
+
+            "section:not(#home) h2",
+
+            "#about .card",
+
+            "#about .mih-about-card",
+
+            "#education .ap-intro",
+
+            "#education .mih-university-campus",
+
+            "#education .mih-university-identity",
+
+            "#education .mih-accreditation-card",
+
+            "#education .ap-card",
+
+            "#experience .timeline-item",
+
+            "#experience .card",
+
+            "#projects .card",
+
+            "#projects article",
+
+            "#gallery img",
+
+            "#site-gallery img",
+
+            "#research .card",
+
+            "#research article",
+
+            "#leadership .card",
+
+            "#leadership article",
+
+            "#skills .card",
+
+            "#drawings .card",
+
+            "#international-opportunities .io-region",
+
+            "#contact .card"
+
+        ];
+
+        const observer = new IntersectionObserver(
+
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.remove(
+                            "mih-reveal-pending"
+                        );
+
+                        entry.target.classList.add(
+                            "mih-reveal-visible"
+                        );
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.08,
+                rootMargin: "0px 0px 0px 0px"
+            }
+
+        );
+
+        function registerElements() {
+
+            const elements = [
+                ...document.querySelectorAll(
+                    selectors.join(",")
+                )
+            ];
+
+            elements.forEach((element, index) => {
+
+                if (
+                    element.dataset.mihRevealRegistered
+                ) {
+                    return;
+                }
+
+                if (
+                    element.closest(
+                        "header, nav, footer, #home"
+                    )
+                ) {
+                    return;
+                }
+
+                element.dataset.mihRevealRegistered =
+                    "true";
+
+                const bounds =
+                    element.getBoundingClientRect();
+
+                /* Keep already visible content readable */
+
+                if (
+                    bounds.top < window.innerHeight &&
+                    bounds.bottom > 0
+                ) {
+                    return;
+                }
+
+                /* Do not animate content above the viewport */
+
+                if (bounds.bottom <= 0) {
+                    return;
+                }
+
+                element.style.setProperty(
+                    "--mih-delay",
+                    `${Math.min(index % 4, 3) * 75}ms`
+                );
+
+                element.classList.add(
+                    "mih-scroll-reveal",
+                    "mih-reveal-pending"
+                );
+
+                observer.observe(element);
+
+            });
+
+        }
+
+        registerElements();
+
+        /* Include dynamically generated portfolio content */
+
+        const mutationObserver = new MutationObserver(
+            registerElements
+        );
+
+        mutationObserver.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+
+        /* Ensure content remains visible if observer fails */
+
+        window.addEventListener("beforeprint", () => {
+
+            document.querySelectorAll(
+                ".mih-reveal-pending"
+            ).forEach(element => {
+
+                element.classList.remove(
+                    "mih-reveal-pending"
+                );
+
+            });
+
+        });
+
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initialiseScrollReveal,
+            { once: true }
+        );
+
+    } else {
+
+        initialiseScrollReveal();
+
+    }
+
+})();
+</script>
+
+
 
 
 
