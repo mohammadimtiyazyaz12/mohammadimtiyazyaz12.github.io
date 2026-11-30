@@ -6134,6 +6134,51 @@ document.querySelectorAll("#career-pathways .career-download")
 })();
 </script>
 
+<script>
+(() => {
+
+    const home = document.getElementById("home");
+
+    if (!home) return;
+
+    const intro = [...home.querySelectorAll("p")].find(p =>
+        p.textContent.includes("Civil Engineer with an MSc") ||
+        p.textContent.includes("UK-educated construction management") ||
+        p.textContent.includes("Civil engineering and construction management professional")
+    );
+
+    if (!intro) return;
+
+    intro.innerHTML = `
+        Civil engineering and construction management professional
+        holding a <strong>Bachelor of Engineering (BE) in Civil Engineering</strong>
+        and a <strong>Master of Science (MSc) in Construction Management</strong>,
+        with practical experience in residential development,
+        reinforced concrete construction, site execution,
+        quality control, technical drawing interpretation
+        and architectural coordination.
+
+        <br><br>
+
+        My academic and technical background encompasses
+        construction methodology, project planning and controls,
+        procurement strategies, value and risk management,
+        Building Information Modelling (BIM), multidisciplinary
+        coordination and experimental investigation of
+        cementitious composite materials.
+
+        <br><br>
+
+        Seeking international professional appointments and
+        fully funded doctoral research opportunities across
+        civil engineering, construction management,
+        sustainable infrastructure, digital engineering
+        and related interdisciplinary research fields.
+    `;
+
+})();
+</script>
+
 
 
 
