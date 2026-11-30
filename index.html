@@ -7,7 +7,9 @@
 
 <title>Mohammad Imtiyaz Haneef | Civil Engineer &amp; Research Portfolio</title>
 
-<meta name="description" content="UK-qualified MSc Construction Management graduate and Civil Site Engineer. Open to UAE and international engineering careers, BIM research and fully funded PhD opportunities.">
+
+<meta name="description" content="Mohammad Imtiyaz Haneef, Civil Engineer and MSc Construction Management graduate. Professional experience in residential construction, site engineering, quality control, BIM and academic research. Open to international engineering employment and fully funded PhD opportunities.">
+
 
 <meta name="author" content="Mohammad Imtiyaz Haneef">
 
@@ -5665,6 +5667,469 @@ document.querySelectorAll("#career-pathways .career-download")
         </div>
 
     `);
+
+})();
+</script>
+
+<script>
+(() => {
+
+    function updateText(selector, text) {
+        const element = document.querySelector(selector);
+        if (element) element.textContent = text;
+    }
+
+    function replaceParagraph(selector, pattern, text) {
+        document.querySelectorAll(selector).forEach(p => {
+            if (pattern.test(p.textContent)) {
+                p.textContent = text;
+            }
+        });
+    }
+
+    /* HOMEPAGE */
+
+    updateText(
+        "#home .eyebrow",
+        "Engineering / Construction / Research"
+    );
+
+    replaceParagraph(
+        "#home p",
+        /UK-educated|UK-qualified|Civil engineering and construction management professional/i,
+        "Civil Engineer with an MSc in Construction Management and practical experience in residential construction, site supervision, quality control and interior renovation. My academic work focuses on digital construction, building information modelling and construction materials. Open to international engineering positions and fully funded doctoral research."
+    );
+
+    /* PROFESSIONAL AND ACADEMIC OPPORTUNITIES */
+
+    updateText(
+        "#career-pathways h2",
+        "Professional and Academic Opportunities"
+    );
+
+    replaceParagraph(
+        "#career-pathways p",
+        /Bridging practical civil engineering/i,
+        "I am open to international engineering employment and fully funded PhD positions. My background includes residential construction, project coordination, digital construction and academic research."
+    );
+
+    replaceParagraph(
+        "#career-pathways p",
+        /UK-qualified|UK-educated/i,
+        "Civil Engineer with postgraduate qualifications in construction management and practical experience in residential construction, site supervision and technical coordination."
+    );
+
+    replaceParagraph(
+        "#career-pathways p",
+        /emerging engineering technologies/i,
+        "MSc Construction Management graduate with research experience in digital construction, qualitative research and experimental concrete materials."
+    );
+
+    updateText(
+        "#career-pathways .career-location",
+        "Chennai, India | Open to International Relocation"
+    );
+
+    /* ABOUT ME */
+
+    updateText(
+        "#about .mih-about-headline",
+        "Professional and Academic Background"
+    );
+
+    updateText(
+        "#about .mih-about-subtitle",
+        "Civil Engineering | Construction Management | Research"
+    );
+
+    replaceParagraph(
+        "#about p",
+        /I am a UK-educated/i,
+        "I am a Civil Engineer with experience in residential construction, site supervision, renovation and interior fit-out. My postgraduate education complements this experience with knowledge of construction planning, procurement, risk management and digital construction."
+    );
+
+    replaceParagraph(
+        "#about p",
+        /My UK postgraduate experience/i,
+        "My postgraduate studies covered construction management practices, public-sector procurement, regulatory frameworks, commercial appraisal and research methods."
+    );
+
+    replaceParagraph(
+        "#about p",
+        /Studying and engaging with academic/i,
+        "My education in India and postgraduate studies in the United Kingdom provided experience of different academic environments and approaches to construction management."
+    );
+
+    replaceParagraph(
+        "#about p",
+        /I value continuous learning and adaptability/i,
+        "I am interested in developing my technical skills through construction projects, professional training and academic research."
+    );
+
+    replaceParagraph(
+        "#about p",
+        /I am particularly interested in understanding/i,
+        "My research interests include BIM, construction materials, sustainable construction methods and project coordination. I am also open to research opportunities in related engineering disciplines."
+    );
+
+    /* RESEARCH WORDING */
+
+    replaceParagraph(
+        "#about p",
+        /My postgraduate dissertation examined/i,
+        "My MSc dissertation investigated shared digital practices across organisational boundaries in construction projects, with particular attention to BIM, collaboration and the exchange of project information."
+    );
+
+    replaceParagraph(
+        "#about p",
+        /My academic work has explored Building/i,
+        "My academic work examined Building Information Modelling, digital collaboration, information exchange and technology adoption within construction projects."
+    );
+
+    replaceParagraph(
+        "#about p",
+        /My long-term ambition/i,
+        "My long-term interests include construction project delivery, digital construction and engineering research, with opportunities to develop further expertise through industry and doctoral study."
+    );
+
+    replaceParagraph(
+        "#about p",
+        /I am particularly motivated by opportunities/i,
+        "I am interested in research that addresses practical engineering problems and combines academic investigation with industry applications."
+    );
+
+    /* REMOVE UNNECESSARY PROMOTIONAL TAGS */
+
+    document.querySelectorAll("#about .tag").forEach(tag => {
+
+        const value = tag.textContent.trim();
+
+        if (value === "Artificial Intelligence") {
+            tag.remove();
+        }
+
+    });
+
+    const headingChanges = {
+        "Engineering Knowledge with a Purpose.":
+            "Research Interests and Career Objectives",
+
+        "Sustainable Infrastructure & Innovation":
+            "Sustainable Construction and Infrastructure",
+
+        "Global Education & Professional Development":
+            "International Education and Career Interests",
+
+        "Digital Engineering & Emerging Technologies":
+            "Digital Construction and Engineering Technologies",
+
+        "People, Leadership & Community Engagement":
+            "Leadership and Student Activities",
+
+        "Engineering & Innovation Projects":
+            "Engineering Concept Projects",
+
+        "Research Vision & Long-Term Ambition":
+            "Research and Career Interests"
+    };
+
+    document.querySelectorAll(
+        "#about h2, #about h3, #about .mih-about-label, #projects h2"
+    ).forEach(element => {
+
+        const value = element.textContent
+            .replace(/\s+/g, " ").trim();
+
+        if (headingChanges[value]) {
+            element.textContent = headingChanges[value];
+        }
+
+    });
+
+    /* DRAWING DOCUMENTATION */
+
+    replaceParagraph(
+        "#drawings .notice, #drawings p",
+        /Only authorised documents should be uploaded/i,
+        "Selected drawings are presented to demonstrate drawing interpretation and construction coordination. Design ownership remains with the original architects, engineers and consultants."
+    );
+
+    /* INTERNATIONAL OPPORTUNITIES */
+
+    const regions = [
+        {
+            name: "North America",
+            countries: [
+                "🇺🇸 United States",
+                "🇨🇦 Canada"
+            ]
+        },
+        {
+            name: "Western & Central Europe",
+            countries: [
+                "🇩🇪 Germany",
+                "🇫🇷 France",
+                "🇳🇱 Netherlands",
+                "🇨🇭 Switzerland",
+                "🇧🇪 Belgium",
+                "🇦🇹 Austria"
+            ]
+        },
+        {
+            name: "Northern Europe",
+            countries: [
+                "🇳🇴 Norway",
+                "🇸🇪 Sweden",
+                "🇫🇮 Finland",
+                "🇩🇰 Denmark"
+            ]
+        },
+        {
+            name: "Southern Europe",
+            countries: [
+                "🇮🇹 Italy",
+                "🇪🇸 Spain",
+                "🇵🇹 Portugal"
+            ]
+        },
+        {
+            name: "United Kingdom & Ireland",
+            countries: [
+                "🇬🇧 United Kingdom",
+                "🇮🇪 Ireland"
+            ]
+        },
+        {
+            name: "Oceania",
+            countries: [
+                "🇦🇺 Australia",
+                "🇳🇿 New Zealand"
+            ]
+        },
+        {
+            name: "Asia",
+            countries: [
+                "🇸🇬 Singapore",
+                "🇯🇵 Japan",
+                "🇰🇷 South Korea"
+            ]
+        },
+        {
+            name: "Gulf Cooperation Council",
+            countries: [
+                "🇦🇪 United Arab Emirates",
+                "🇸🇦 Saudi Arabia",
+                "🇶🇦 Qatar",
+                "🇴🇲 Oman",
+                "🇰🇼 Kuwait",
+                "🇧🇭 Bahrain"
+            ]
+        }
+    ];
+
+    /* PREVENT DUPLICATE SECTIONS */
+
+    document.getElementById("global-mobility")?.remove();
+    document.getElementById("country-cv-dialog")?.remove();
+    document.getElementById("international-opportunities")?.remove();
+    document.getElementById("international-opportunities-style")?.remove();
+
+    const style = document.createElement("style");
+    style.id = "international-opportunities-style";
+
+    style.textContent = `
+
+        #international-opportunities {
+            font-family: "Times New Roman", Times, serif;
+            padding: clamp(45px, 6vw, 80px) 0;
+            border-top: 1px solid #dcd4c6;
+            color: #292620;
+        }
+
+        #international-opportunities .io-label {
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2.5px;
+            color: #71553b;
+            margin-bottom: 20px;
+        }
+
+        #international-opportunities h2 {
+            font-size: clamp(34px, 5vw, 55px);
+            line-height: 1.15;
+            margin-bottom: 22px;
+        }
+
+        #international-opportunities .io-intro {
+            font-size: 19px;
+            line-height: 1.75;
+            max-width: 900px;
+            margin-bottom: 30px;
+        }
+
+        #international-opportunities .io-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        #international-opportunities .io-region {
+            background: #fffdf8;
+            border: 1px solid #dcd4c6;
+            border-top: 3px solid #96754d;
+            border-radius: 8px;
+            padding: clamp(20px, 3vw, 30px);
+            box-shadow: 0 5px 18px rgba(60,45,25,.04);
+            transition: transform .25s ease,
+                        box-shadow .25s ease;
+            min-width: 0;
+        }
+
+        #international-opportunities .io-region:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(60,45,25,.08);
+        }
+
+        #international-opportunities .io-region h3 {
+            font-size: clamp(23px, 3vw, 30px);
+            color: #71553b;
+            line-height: 1.3;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #e4dbcd;
+        }
+
+        #international-opportunities .io-countries {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 18px;
+            padding: 0;
+            list-style: none;
+        }
+
+        #international-opportunities .io-country {
+            display: inline-block;
+            padding: 9px 13px;
+            background: #f3efe5;
+            border: 1px solid #e4dbcd;
+            border-radius: 5px;
+            font-size: 16px;
+            line-height: 1.4;
+            color: #514638;
+        }
+
+        #international-opportunities .io-footer {
+            margin-top: 32px;
+            padding-top: 20px;
+            border-top: 1px solid #dcd4c6;
+            font-size: 17px;
+            color: #71553b;
+            text-align: center;
+        }
+
+        @media (max-width: 700px) {
+
+            #international-opportunities .io-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #international-opportunities .io-intro {
+                font-size: 17px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            #international-opportunities .io-region {
+                transition: none;
+            }
+
+            #international-opportunities .io-region:hover {
+                transform: none;
+            }
+
+        }
+
+    `;
+
+    document.head.appendChild(style);
+
+    const section = document.createElement("section");
+
+    section.id = "international-opportunities";
+
+    section.setAttribute(
+        "aria-labelledby", "io-title"
+    );
+
+    section.innerHTML = `
+
+        <div class="io-label">
+            INTERNATIONAL CAREER &amp; RESEARCH INTERESTS
+        </div>
+
+        <h2 id="io-title">
+            International Opportunities
+        </h2>
+
+        <p class="io-intro">
+            I am open to international engineering employment,
+            fully funded doctoral research and professional
+            collaboration. My preferred destinations include
+            the following countries and regions.
+        </p>
+
+        <div class="io-grid">
+
+            ${regions.map(region => `
+
+                <article class="io-region">
+
+                    <h3>${region.name}</h3>
+
+                    <ul class="io-countries">
+
+                        ${region.countries.map(country => `
+                            <li class="io-country">
+                                ${country}
+                            </li>
+                        `).join("")}
+
+                    </ul>
+
+                </article>
+
+            `).join("")}
+
+        </div>
+
+        <p class="io-footer">
+            Based in Chennai, India |
+            Open to International Relocation
+        </p>
+
+    `;
+
+    const contact = document.getElementById("contact");
+    const skills = document.getElementById("skills");
+
+    if (contact) {
+        contact.before(section);
+    } else if (skills) {
+        skills.after(section);
+    } else {
+        document.querySelector("main")?.appendChild(section);
+    }
+
+    /* UPDATE EXISTING NAVIGATION LINK */
+
+    document.querySelectorAll(
+        'a[href="#global-mobility"]'
+    ).forEach(link => {
+        link.href = "#international-opportunities";
+    });
 
 })();
 </script>
